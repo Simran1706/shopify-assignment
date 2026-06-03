@@ -1,0 +1,562 @@
+{% liquid
+  assign selected_blog = blogs[section.settings.blog]
+%}
+
+<section class="our-blog-section our-blog-{{ section.id }}">
+  <div class="page-width">
+    <div class="our-blog-header">
+      <div class="our-blog-headings">
+        {% if section.settings.subheading != blank %}
+          <p class="our-blog-subheading">
+            {{ section.settings.subheading }}
+          </p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="our-blog-heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+      </div>
+
+      <div class="our-blog-nav">
+        <button class="our-blog-btn our-blog-prev" aria-label="Previous">
+          {{ 'icon-prev.svg' | inline_asset_content }}
+        </button>
+        <button class="our-blog-btn our-blog-next" aria-label="Next">
+          {{ 'icon-next.svg' | inline_asset_content }}
+        </button>
+      </div>
+    </div>
+
+    <div class="our-blog-sticky">
+      <div class="our-blog-track">
+        {% for i in (1..2) %}
+          {% for article in selected_blog.articles limit: section.settings.post_limit %}
+            <article class="our-blog-card {% cycle 'small','large','small','large' %}">
+              <a href="{{ article.url }}" class="our-blog-image">
+                {% if article.image != blank %}
+                  {{
+                    article.image
+                    | image_url: width: 1200
+                    | image_tag: loading: 'lazy', widths: '400,600,800,1000,1200', class: 'our-blog-img'
+                  }}
+                {% endif %}
+              </a>
+
+              <div class="our-blog-content">
+                <h3 class="our-blog-title">
+                  <a href="{{ article.url }}">
+                    {{ article.title }}
+                  </a>
+                </h3>
+
+                <p class="our-blog-excerpt">
+                  {{ article.content | strip_html | truncate: 120 }}
+                </p>
+
+                <a href="{{ article.url }}" class="our-blog-read-more">
+                  READ MORE {{ 'icon-btn-arrow.svg' | inline_asset_content }}
+                </a>
+              </div>
+            </article>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .our-blog-{{ section.id }}{
+    position: relative;
+    overflow: hidden;
+    background: {{ section.settings.background_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-header{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-nav{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-btn{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #0F202E;
+    background: #F3F3F399;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s cubic-bezier(.22,.61,.36,1);
+  }
+
+  .our-blog-{{ section.id }} .our-blog-btn:hover{
+    background: #0F202E;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-btn:hover path{
+    stroke: #FFFFFF;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-btn svg{
+    transition: transform .3s ease;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-prev:hover svg{
+    transform: translateX(-3px);
+  }
+
+  .our-blog-{{ section.id }} .our-blog-next:hover svg{
+    transform: translateX(3px);
+  }
+
+  .our-blog-{{ section.id }} .our-blog-subheading{
+    color: #007DC4;
+    font-size: var(--font-custom-size--2xs);
+    font-weight: var(--font-custom-bold);
+    line-height: calc(var(--font-custom-size--2xs) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin: 0 0 15px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-heading{
+    color: #0F202E;
+    font-size: var(--font-custom-size--5xl);
+    font-weight: var(--font-custom-black);
+    line-height: calc(var(--font-custom-size--5xl) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-track{
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    will-change: transform;
+    padding-right: 5rem;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-card{
+    flex-shrink:0;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-card.small{
+    min-width: 264px;
+    width: 264px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-card.large{
+    min-width: 520px;
+    width: 520px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-image{
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-card.small .our-blog-image{
+    aspect-ratio: 264 / 165;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-card.large .our-blog-image{
+    aspect-ratio: 520 / 325;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    will-change: transform;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-content{
+    padding-top: 16px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-title{
+    color: #223F56;
+    font-size: var(--font-custom-size--lg);
+    font-weight: var(--font-custom-extrabold);
+    line-height: calc(var(--font-custom-size--lg) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    margin: 0 0 16px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-title a{
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-excerpt{
+    color: #828282;
+    font-size: var(--font-custom-size--xs);
+    font-weight: var(--font-custom-normal);
+    line-height: calc(var(--font-custom-size--xs) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    margin: 0 0 32px;
+  }
+
+  .our-blog-{{ section.id }} .our-blog-read-more{
+    {% comment %} font-family: var(--font-heading-family); {% endcomment %}
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #AAAAAA;
+    border-radius: 40px;
+    padding: 12px 16px;
+    height: 33.06px;
+    text-decoration: none;
+    color: #0F202E;
+    font-size: var(--font-custom-size--3xs);
+    font-weight: var(--font-custom-medium);
+    line-height: calc(var(--font-custom-size--3xs) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+  }
+
+  @media screen and (max-width: 767px){
+
+    .our-blog-{{ section.id }}{
+      padding: {{ section.settings.padding_top_mobile }}px 0 {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-header{
+      justify-content: center;
+      text-align: center;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-nav{
+      display: none;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-subheading{
+      font-size: var(--font-custom-size--xs);
+      line-height: calc(var(--font-custom-size--xs) + var(--font-size-line-height-custom-plus));
+    }
+
+    .our-blog-{{ section.id }} .our-blog-heading{
+      font-size: var(--font-custom-size--xl);
+      line-height: calc(var(--font-custom-size--xl) + var(--font-size-line-height-custom-plus));
+    }
+
+    .our-blog-{{ section.id }} .our-blog-track{
+      gap: 20px;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-card.large{
+      min-width: 350px;
+      width: 350px;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-card.large .our-blog-image{
+      aspect-ratio: 350 / 220;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-sticky{
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 1.5rem;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-track{
+      width: max-content;
+      overflow: visible;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+
+    }
+
+    .our-blog-{{ section.id }} .our-blog-card{
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-track{
+      scroll-padding-left: 1.5rem;
+    }
+
+  }
+
+  @media screen and (max-width: 749px) {
+
+    .our-blog-{{ section.id }} .page-width{
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-header{
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+  }
+
+  @media screen and (min-width: 768px){
+
+    .our-blog-{{ section.id }} .our-blog-sticky{
+      cursor: grab;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-sticky.dragging{
+      cursor: grabbing;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-track{
+      user-select: none;
+    }
+
+    .our-blog-{{ section.id }} .our-blog-image img{
+      pointer-events: none;
+    }
+
+  }
+
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const section = document.querySelector('.our-blog-{{ section.id }}');
+
+    if (!section) return;
+
+    ScrollTrigger.matchMedia({"(min-width: 768px)": function () {
+      const track = section.querySelector('.our-blog-track');
+      const cards = section.querySelectorAll('.our-blog-card');
+      const images = section.querySelectorAll('.our-blog-img');
+      const trackStyles = getComputedStyle(track);
+      const paddingRight = parseFloat(trackStyles.paddingRight) || 0;
+      const totalScroll = track.scrollWidth - window.innerWidth + paddingRight;
+
+      const horizontalTween = gsap.to(track, {
+        x: -totalScroll,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => '+=' + totalScroll,
+          pin: true,
+          scrub: 1.5,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      const prevBtn = section.querySelector('.our-blog-prev');
+      const nextBtn = section.querySelector('.our-blog-next');
+      const scrollTrigger = horizontalTween.scrollTrigger;
+      const sticky = section.querySelector('.our-blog-sticky');
+      let isDragging = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      sticky.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        sticky.classList.add('dragging');
+        startX = e.clientX;
+        startScroll = window.scrollY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const delta = startX - e.clientX;
+        const scrollAmount = delta * 2;
+        window.scrollTo({
+          top: startScroll + scrollAmount,
+        });
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+        sticky.classList.remove('dragging');
+      });
+
+      sticky.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const currentProgress = scrollTrigger.progress;
+        const targetProgress = Math.min(currentProgress + 0.2, 1);
+        const targetScroll = scrollTrigger.start + (scrollTrigger.end - scrollTrigger.start) * targetProgress;
+
+        gsap.to(window, {
+          duration: 1,
+          scrollTo: {
+            y: targetScroll,
+          },
+          ease: 'power2.out',
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const currentProgress = scrollTrigger.progress;
+        const targetProgress = Math.max(currentProgress - 0.2, 0);
+        const targetScroll = scrollTrigger.start + (scrollTrigger.end - scrollTrigger.start) * targetProgress;
+
+        gsap.to(window, {
+          duration: 1,
+          scrollTo: {
+            y: targetScroll,
+          },
+          ease: 'power2.out',
+        });
+      });
+
+      images.forEach((image) => {
+        gsap.to(image, {
+          ease: 'none',
+          scrollTrigger: {
+            trigger: image,
+            containerAnimation: horizontalTween,
+            start: 'left right',
+            end: 'right left',
+            scrub: 1.5,
+          },
+        });
+      });
+      return () => {
+        horizontalTween.kill();
+          gsap.set(track, {
+            clearProps: 'all'
+          });
+        };
+      }
+    });
+
+    ScrollTrigger.refresh();
+  });
+
+  document.addEventListener('shopify:section:load', function () {
+    ScrollTrigger.refresh();
+  });
+
+  window.addEventListener('resize', function () {
+    ScrollTrigger.refresh();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Our Blog and Article",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "OUR BLOGS AND ARTICLES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Expert Tips & Industry Insights"
+    },
+    {
+      "type": "header",
+      "content": "Blog"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Select Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Posts Limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top Mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom Mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Blog and Article"
+    }
+  ]
+}
+{% endschema %}

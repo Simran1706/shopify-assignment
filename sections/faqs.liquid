@@ -1,0 +1,204 @@
+<section class="faq-section page-width">
+  <div class="faq-header">
+    {% if section.settings.subheading != blank %}
+      <p class="sub-para">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h2 class="faq-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+  </div>
+
+  <div class="faq-wrapper">
+    {% for block in section.blocks %}
+      <div class="faq-item {% if forloop.first %}active{% endif %}" {{ block.shopify_attributes }}>
+        <button class="faq-question">
+          <span>{{ block.settings.question }}</span>
+
+          <svg
+            class="faq-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M6 9L12 15L18 9"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            {{ block.settings.answer }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .faq-section{
+    padding: 0;
+    max-width:900px;
+    margin-bottom:100px;
+  }
+
+  .faq-header{
+    text-align:center;
+    margin-bottom:30px;
+  }
+  .faq-heading{
+    margin:0;
+  }
+
+  .faq-item{
+    border: 1px solid #E9E9E9;
+    border-radius: 30px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: #F8F8F8;
+    transition: all .3s ease;
+  }
+
+  .faq-question{
+    width: 100%;
+    border: none;
+    background: none;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: var(--font-custom-size--sm);
+    line-height: 70px;
+    font-weight: var(--font-custom-bold);
+    color: #354A55;
+  }
+
+  .faq-icon{
+    transition:transform .3s ease;
+    flex-shrink:0;
+  }
+
+  .faq-answer{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s ease;
+  }
+
+  .faq-answer-inner{
+    padding: 0 32px 32px 32px;
+    line-height: 24px;
+  }
+  .faq-answer-inner p {
+    margin: 0;
+  }
+  .faq-question span {
+        color: #354A55;
+        font-weight : var(--font-custom-black);
+    }
+  .faq-item.active .faq-answer{
+    max-height:300px;
+  }
+
+  .faq-item.active .faq-icon{
+    transform:rotate(180deg);
+  }
+
+  @media(max-width:767px){
+
+    .faq-question{
+      font-size:var(--font-custom-size--sm);
+      padding:20px;
+      line-height :21px;
+    }
+
+    .faq-answer-inner{
+      padding:0 20px 20px;
+    }
+    .faq-question span{
+      font-weight: var(--font-custom-bold);
+      font-size: var( --font-custom-size--xs);
+    }
+    .faq-section {
+      margin-bottom: 50px;
+      padding: 0 16px;
+    }
+    .faq-answer-inner p {
+        margin: 0;
+        font-size: var( --font-custom-size--xs);
+        letter-spacing: 0;
+     }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+
+      button.addEventListener('click', function () {
+        const isActive = item.classList.contains('active');
+
+        faqItems.forEach((faq) => {
+          faq.classList.remove('active');
+        });
+
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub Heading",
+      "default": "CHOOSE THE RIGHT PRODUCTS FOR YOU"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions & Answers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion"
+    }
+  ]
+}
+{% endschema %}

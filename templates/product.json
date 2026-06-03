@@ -1,0 +1,207 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "offer_bar_mjRyNf": {
+          "type": "offer_bar",
+          "settings": {
+            "offer_text": "Use code|FIRSTBUY|to unlock the OFFER PRICE\nUse code|SAVE10|for extra 10% OFF\nUse code|WELCOME|for new user discount"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "share",
+        "price",
+        "offer_bar_mjRyNf",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "none",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 16,
+        "padding_bottom": 72
+      }
+    },
+    "products_tab_7CjB4p": {
+      "type": "products-tab",
+      "name": "Product Tabs",
+      "settings": {}
+    },
+    "banner_7QK6DT": {
+      "type": "banner",
+      "name": "Responsive Banner",
+      "settings": {
+        "image": "shopify://shop_images/1a7dc9952b529550bdc257ab616eef9f96708c1d.jpg",
+        "image_mobile": "shopify://shop_images/39404756dd5be283d40be436e698fa101771a492.png",
+        "heading": "Image banner",
+        "button_link": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 36
+      }
+    },
+    "video_MFXFaR": {
+      "type": "video",
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "See Our Products in Action",
+        "sub-heading": "VIDEO",
+        "heading_size": "h2",
+        "enable_video_looping": false,
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "cover_image": "shopify://shop_images/1a7dc9952b529550bdc257ab616eef9f96708c1d.jpg",
+        "description": "Video",
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "faqs_H4LPth": {
+      "type": "faqs",
+      "blocks": {
+        "faq_CQiG7n": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of floor cleaner should I use?",
+            "answer": "<p>Choose a cleaner based on your floor type—tiles, marble, vinyl, or wood. Using the right product ensures effective cleaning without damaging the surface.</p>"
+          }
+        },
+        "faq_iVwAPe": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of floor cleaner should I use?",
+            "answer": "<p>Choose a cleaner based on your floor type—tiles, marble, vinyl, or wood. Using the right product ensures effective cleaning without damaging the surface.</p>"
+          }
+        },
+        "faq_XiYBrm": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of floor cleaner should I use?",
+            "answer": "<p>Choose a cleaner based on your floor type—tiles, marble, vinyl, or wood. Using the right product ensures effective cleaning without damaging the surface.</p>"
+          }
+        },
+        "faq_fe6XAP": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of floor cleaner should I use?",
+            "answer": "<p>Choose a cleaner based on your floor type—tiles, marble, vinyl, or wood. Using the right product ensures effective cleaning without damaging the surface.</p>"
+          }
+        },
+        "faq_zRVwHT": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of floor cleaner should I use?",
+            "answer": "<p>Choose a cleaner based on your floor type—tiles, marble, vinyl, or wood. Using the right product ensures effective cleaning without damaging the surface.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_CQiG7n",
+        "faq_iVwAPe",
+        "faq_XiYBrm",
+        "faq_fe6XAP",
+        "faq_zRVwHT"
+      ],
+      "name": "FAQ Accordion",
+      "settings": {
+        "subheading": "CHOOSE THE RIGHT PRODUCTS FOR YOU",
+        "heading": "Questions & Answers"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "products_tab_7CjB4p",
+    "banner_7QK6DT",
+    "video_MFXFaR",
+    "related-products",
+    "faqs_H4LPth"
+  ]
+}

@@ -1,0 +1,377 @@
+<style>
+  .flip-slider-container-{{ section.id }} .heroSlider {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.flip-slider-container-{{ section.id }} .heroSlider.swiper-initialized {
+  opacity: 1;
+}
+
+  .shopify-section-{{ section.id }}.homepage-flip-slider {
+    padding-block: {{ section.settings.padding_top_mob }}px {{ section.settings.padding_bottom_mob }}px;
+  }
+
+  /* ---------------------- MAIN WRAPPER ---------------------- */
+  .homepage-flip-slider-main-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flip-slider-inner {
+    max-width: 1300px; /* ✅ container for active image */
+    margin: 0 auto;
+    position: relative;
+    overflow: visible;
+  }
+
+  .homepage-flip-slider-main-wrapper .heroSlider {
+    overflow: visible;
+  }
+
+  /* ---------------------- SLIDE STYLES ---------------------- */
+  .homepage-flip-slider-main-wrapper .swiper-slide {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+    transform: scale(0.8);
+    opacity: 0.6;
+    filter: blur(2px);
+    z-index: 1;
+  }
+
+  /* Active slide (center one) */
+  .homepage-flip-slider-main-wrapper .swiper-slide.swiper-slide-active {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+    z-index: 3;
+  }
+
+  /* Side slides (prev/next smaller but visible) */
+  .homepage-flip-slider-main-wrapper .swiper-slide.swiper-slide-prev,
+  .homepage-flip-slider-main-wrapper .swiper-slide.swiper-slide-next {
+    transform: scale(0.85);
+    opacity: 0.8;
+    filter: blur(1px);
+  }
+
+  /* ---------------------- MEDIA (IMG/VIDEO) ---------------------- */
+  .homepage-flip-slider-main-wrapper .swiper-slide picture,
+  .homepage-flip-slider-main-wrapper .swiper-slide video,
+  .homepage-flip-slider-main-wrapper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .homepage-flip-slider-main-wrapper .hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------------------- SWIPER BUTTONS ---------------------- */
+  .homepage-flip-slider-main-wrapper .swiper-button-next:after, .homepage-flip-slider-main-wrapper .swiper-button-prev:after{content: inherit}
+  .homepage-flip-slider-main-wrapper .flip-slider-button-next, .homepage-flip-slider-main-wrapper .flip-slider-button-prev{
+    display: flex !important;
+  }
+  .flip-slider-container-{{ section.id }} .swiper-button-prev,
+  .flip-slider-container-{{ section.id }} .swiper-button-next {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: #2E2E2E;
+    transition: all 0.3s ease;
+  }
+
+  .flip-slider-container-{{ section.id }} .swiper-button-prev svg,
+  .flip-slider-container-{{ section.id }} .swiper-button-next svg{
+    height: 14px;
+    width: 30px;
+  }
+
+  .flip-slider-container-{{ section.id }} .swiper-button-prev:hover,
+  .flip-slider-container-{{ section.id }} .swiper-button-next:hover {
+    background: #ffffff;
+    color: #1f1f1f;
+  }
+
+
+  /* ---------------------- PAGINATION ---------------------- */
+  .flip-slider-container-{{ section.id }} .swiper-pagination-bullets {
+    bottom: 15px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 10px;
+  }
+
+  .flip-slider-container-{{ section.id }} .swiper-horizontal .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #D5D5D5;
+    opacity: 1;
+    margin: 0; 
+  }
+
+  /* 1nd and last bullet */
+  .flip-slider-container-{{ section.id }} .swiper-pagination-bullet:nth-child(1),
+  .flip-slider-container-{{ section.id }} .swiper-pagination-bullet:nth-last-child(1) {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* 2nd and 4th bullet */
+  .flip-slider-container-{{ section.id }} .swiper-pagination-bullet:nth-child(2),
+  .flip-slider-container-{{ section.id }} .swiper-pagination-bullet:nth-last-child(2) {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* 3rd (center / active position visual balance) */
+  .flip-slider-container-{{ section.id }} .swiper-pagination-bullet:nth-child(3) {
+    width: 8px;
+    height: 8px;
+  }
+
+  .flip-slider-container-{{ section.id }} .swiper-horizontal .swiper-pagination-bullet-active {
+    background: #F36B21;
+  }
+
+
+  /* ---------------------- RESPONSIVE ---------------------- */
+  @media (max-width: 600px) {
+    .flip-slider-container-{{ section.id }} .desktop-video { display: none !important; }
+    .flip-slider-container-{{ section.id }} .swiper-button-prev,.flip-slider-container-{{ section.id }} .swiper-button-next{display: none !important;}
+  }
+
+  @media (min-width: 601px) {
+    .flip-slider-container-{{ section.id }} .mobile-video { display: none !important; }
+  }
+
+</style>
+
+<div class="homepage-flip-slider shopify-section-{{ section.id }} homepage-flip-slider-main-wrapper flip-slider-container-{{ section.id }}">
+  <div class="flip-slider-inner"> <!-- ✅ Keeps slides inside 1300px zone -->
+    <div class="swiper heroSlider">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <a href="{{ block.settings.url | default: '#' }}" class="swiper-slide">
+
+            {% if block.settings.media_type == 'video' %}
+              <div class="video-wrapper">
+                {% if block.settings.mobile_video != blank %}
+                  <div class="mobile-video">
+                    {{ block.settings.mobile_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, class: 'hero-video' }}
+                  </div>
+                {% endif %}
+                {% if block.settings.desktop_video != blank %}
+                  <div class="desktop-video">
+                    {{ block.settings.desktop_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, class: 'hero-video' }}
+                  </div>
+                {% endif %}
+              </div>
+            {% else %}
+              <picture>
+                {% if block.settings.mobile_image != blank %}
+                  <source media="(max-width: 600px)" srcset="{{ block.settings.mobile_image | img_url: '800x' }}">
+                {% endif %}
+                {% if block.settings.desktop_image != blank %}
+                  <img
+                    src="{{ block.settings.desktop_image | img_url: '1920x550' }}"
+                    alt="{{ block.settings.alt_text | escape }}"
+                    loading="lazy"
+                    class="desktop-img"
+                  >
+                {% endif %}
+              </picture>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+
+      <!-- Swiper navigation -->
+      <div class="swiper-button-prev flip-slider-button-prev desktop-show"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" viewBox="0 0 8 14" fill="none">
+<path d="M1.74723e-05 6.94047C-0.00151795 7.20628 0.102833 7.46175 0.290019 7.65047L6.29005 13.6505C6.68217 14.0426 7.31793 14.0426 7.71006 13.6505C8.10218 13.2584 8.10218 12.6226 7.71006 12.2305L2.41003 6.94047L7.70006 1.65046C8.03984 1.2537 8.01699 0.662268 7.64762 0.292898C7.27825 -0.0764695 6.68681 -0.0993138 6.29005 0.240461L0.290019 6.24047C0.105275 6.42673 0.00112279 6.67813 1.74723e-05 6.94047Z" fill="#2E2E2E"/>
+</svg></div>
+      <div class="swiper-button-next flip-slider-button-next desktop-show"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" viewBox="0 0 8 14" fill="none">
+<path d="M8.00413 6.94047C8.00567 7.20628 7.90132 7.46175 7.71413 7.65047L1.7141 13.6505C1.32198 14.0426 0.686216 14.0426 0.294092 13.6505C-0.0980306 13.2584 -0.0980306 12.6226 0.294092 12.2305L5.59412 6.94047L0.304091 1.65046C-0.0356856 1.2537 -0.0128394 0.662268 0.35653 0.292898C0.725901 -0.0764695 1.31734 -0.0993138 1.7141 0.240461L7.71413 6.24047C7.89888 6.42673 8.00303 6.67813 8.00413 6.94047Z" fill="#383E4A"/>
+</svg></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const swiper = new Swiper('.flip-slider-container-{{ section.id }} .heroSlider', {
+      slidesPerView: 1.02, /* keeps center within 1300px */
+      centeredSlides: true,
+      loop: true,
+      grabCursor: true,
+      spaceBetween: -120, /* negative space for overlapping edge look */
+      speed: 800,
+
+      {% if section.settings.enable_autoplay %}
+      autoplay: {
+        delay: {{ section.settings.autoplay_speed }},
+        disableOnInteraction: false,
+      },
+      {% endif %}
+
+      navigation: {
+        nextEl: '.flip-slider-container-{{ section.id }} .swiper-button-next',
+        prevEl: '.flip-slider-container-{{ section.id }} .swiper-button-prev',
+      },
+
+      pagination: {
+        el: '.flip-slider-container-{{ section.id }} .swiper-pagination',
+        clickable: true,
+      },
+
+      breakpoints: {
+        320: { slidesPerView: 1.3, spaceBetween: -40 },
+        768: { slidesPerView: 1.2, spaceBetween: -80 },
+        1024: { slidesPerView: 1.3, spaceBetween: -120 },
+        1200: { slidesPerView: 1.1, spaceBetween: -120 },
+        1400: { slidesPerView: 1.02, spaceBetween: -120 },
+      },
+    });
+
+    /* ✅ Recalculate Swiper layout once everything (especially images) has loaded */
+    window.addEventListener("load", function () {
+      swiper.update(); // Fixes width/position glitch on first render
+    });
+  });
+</script>
+
+
+
+
+{% schema %}
+{
+  "name": "Centralized Banner Slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed (ms)",
+      "min": 1000,
+      "max": 8000,
+      "step": 500,
+      "default": 4000
+    },
+    {
+      "type": "checkbox",
+      "id": "show_container",
+      "label": "Show in Page Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mob",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mob",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Select Media Type",
+          "options": [
+            { "value": "image", "label": "Image" },
+            { "value": "video", "label": "Video" }
+          ],
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "desktop_image",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image (optional)"
+        },
+        {
+          "type": "video",
+          "id": "desktop_video",
+          "label": "Desktop Video"
+        },
+        {
+          "type": "video",
+          "id": "mobile_video",
+          "label": "Mobile Video"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image Alt Text",
+          "default": "Slider Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Slide Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Centralized Banner Slider",
+      "category": "Homepage"
+    }
+  ]
+}
+{% endschema %}

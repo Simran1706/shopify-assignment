@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb_section_qYW9d3": {
+      "type": "breadcrumb-section",
+      "name": "Breadcrumb",
+      "settings": {
+        "top_padding": 32,
+        "bottom_padding": 32,
+        "title": "",
+        "description": ""
+      }
+    },
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "featured_image": {
+          "type": "featured_image",
+          "settings": {
+            "image_height": "medium"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "blog_show_date": false,
+            "blog_show_author": false
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "featured_image",
+        "title",
+        "content"
+      ],
+      "settings": {
+        "top_padding": 50,
+        "bottom_padding": 60,
+        "top_padding_mb": 50,
+        "bottom_padding_mb": 50
+      }
+    }
+  },
+  "order": [
+    "breadcrumb_section_qYW9d3",
+    "main"
+  ]
+}

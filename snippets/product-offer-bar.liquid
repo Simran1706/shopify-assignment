@@ -1,0 +1,172 @@
+<div class="product-offer-bar">
+
+  <div class="offer-slider swiper">
+    <div class="swiper-wrapper">
+
+      {% assign offers = block.settings.offer_text | newline_to_br | split: '<br />' %}
+
+      {% for offer in offers %}
+        {% assign parts = offer | split: '|' %}
+
+        <div class="swiper-slide">
+
+          <div class="offer-item">
+
+            <div class="offer-text">
+              {{ parts[0] }}
+              <strong>{{ parts[1] }}</strong>
+              {{ parts[2] }}
+            </div>
+
+            <button
+              class="copy-code-btn"
+              data-code="{{ parts[1] }}"
+            >
+              Copy Code
+              <svg width="12" height="12" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1238_4323)">
+                <path d="M3.75 3.75V2.58341C3.75 2.1167 3.75 1.88318 3.84083 1.70492C3.92072 1.54811 4.04811 1.42072 4.20492 1.34083C4.38318 1.25 4.6167 1.25 5.08341 1.25H7.41675C7.88346 1.25 8.11669 1.25 8.29495 1.34083C8.45175 1.42072 8.57937 1.54811 8.65926 1.70492C8.75009 1.88318 8.75009 2.11653 8.75009 2.58324V4.91659C8.75009 5.3833 8.75009 5.61665 8.65926 5.79491C8.57937 5.95171 8.45163 6.07937 8.29483 6.15926C8.11674 6.25 7.88375 6.25 7.41795 6.25H6.25M6.25 6.25L6.25 5.08206C6.25 4.61625 6.25 4.383 6.15926 4.20492C6.07937 4.04811 5.95175 3.92072 5.79495 3.84083C5.61669 3.75 5.38346 3.75 4.91675 3.75H3.75H2.58341C2.1167 3.75 1.88318 3.75 1.70492 3.84083C1.54811 3.92072 1.42072 4.04811 1.34083 4.20492C1.25 4.38318 1.25 4.6167 1.25 5.08341V7.41675C1.25 7.88346 1.25 8.11669 1.34083 8.29495C1.42072 8.45175 1.54811 8.57937 1.70492 8.65926C1.883 8.75 2.11625 8.75 2.58204 8.75H4.91815C5.38394 8.75 5.61687 8.75 5.79495 8.65926C5.95175 8.57937 6.07937 8.45163 6.15926 8.29483C6.25 8.11674 6.25 7.88375 6.25 7.41795V6.25Z" stroke="#354A55" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_1238_4323">
+                <rect width="10" height="10" fill="white"/>
+                </clipPath>
+                </defs>
+                </svg>
+            </button>
+
+          </div>
+
+        </div>
+
+      {% endfor %}
+    </div>
+    <div class="offer-pagination swiper-pagination"></div>
+
+  </div>
+
+</div>
+
+<style>
+.offer-item {
+    border: 1px solid #E3E3E3;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    background: #F9F9F9;
+    align-items: center;
+    gap: 13px;
+    justify-content: space-between;
+    min-height:40px;
+    margin-bottom : 8px;
+}
+
+.offer-text {
+  font-size: var(--font-custom-size--2xs);
+  line-height:14px;
+  letter-spacing: 0;
+}
+
+.offer-text strong {
+  font-weight: var(--font-custom-bold);
+}
+
+.copy-code-btn {
+    border: 1px solid #E3E3E3;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6.8px 0px;
+    cursor: pointer;
+    font-size: var(--font-custom-size--3xs);
+    transition: .3s ease;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    width: 100%;
+    max-width: 90px;
+    justify-content: center;
+}
+
+.copy-code-btn:hover {
+  background: #f5f5f5;
+}
+
+.offer-pagination .swiper-pagination-bullet-active {
+    width: 20px !important;
+    border-radius: 5px;
+    background: #0F202E !important;
+}
+.offer-pagination .swiper-pagination-bullet{
+    width: 5px;
+    height:5px;
+    background:#AAAAAA;
+}
+.offer-pagination.swiper-pagination.swiper-pagination-clickable {
+    line-height: 0;
+}
+@media(max-width:749px){
+
+  .offer-item{
+    padding:12px;
+  }
+
+  .offer-text{
+    font-size:13px;
+  }
+
+  .copy-code-btn{
+    font-size:12px;
+    padding:8px 12px;
+  }
+
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  new Swiper('.offer-slider', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+
+    autoplay: {
+      delay: 3000, 
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: '.offer-pagination',
+      autoplay:true,
+    }
+  });
+
+  document.querySelectorAll('.copy-code-btn').forEach(button => {
+
+    button.addEventListener('click', function() {
+
+      const code = this.dataset.code;
+
+      navigator.clipboard.writeText(code);
+
+      this.innerText = "Copied ✓";
+
+  setTimeout(() => {
+  this.innerHTML = `
+    Copy Code
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_1238_4323)">
+        <path d="M3.75 3.75V2.58341C3.75 2.1167 3.75 1.88318 3.84083 1.70492C3.92072 1.54811 4.04811 1.42072 4.20492 1.34083C4.38318 1.25 4.6167 1.25 5.08341 1.25H7.41675C7.88346 1.25 8.11669 1.25 8.29495 1.34083C8.45175 1.42072 8.57937 1.54811 8.65926 1.70492C8.75009 1.88318 8.75009 2.11653 8.75009 2.58324V4.91659C8.75009 5.3833 8.75009 5.61665 8.65926 5.79491C8.57937 5.95171 8.45163 6.07937 8.29483 6.15926C8.11674 6.25 7.88375 6.25 7.41795 6.25H6.25M6.25 6.25L6.25 5.08206C6.25 4.61625 6.25 4.383 6.15926 4.20492C6.07937 4.04811 5.95175 3.92072 5.79495 3.84083C5.61669 3.75 5.38346 3.75 4.91675 3.75H3.75H2.58341C2.1167 3.75 1.88318 3.75 1.70492 3.84083C1.54811 3.92072 1.42072 4.04811 1.34083 4.20492C1.25 4.38318 1.25 4.6167 1.25 5.08341V7.41675C1.25 7.88346 1.25 8.11669 1.34083 8.29495C1.42072 8.45175 1.54811 8.57937 1.70492 8.65926C1.883 8.75 2.11625 8.75 2.58204 8.75H4.91815C5.38394 8.75 5.61687 8.75 5.79495 8.65926C5.95175 8.57937 6.07937 8.45163 6.15926 8.29483C6.25 8.11674 6.25 7.88375 6.25 7.41795V6.25Z" stroke="#354A55" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_1238_4323">
+        <rect width="10" height="10" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>`;
+   }, 2000);
+
+    });
+
+  });
+
+});
+</script>

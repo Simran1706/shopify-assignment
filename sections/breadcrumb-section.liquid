@@ -1,0 +1,89 @@
+<div class="page-width breadcrumb-section">
+  {% render 'breadcrumb' %}
+
+  <div class="breadcrumb-contain">
+    {%- if section.settings.title != blank -%}
+      <h2 class="title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.description != blank -%}
+      <div class="description">
+        <p>{{ section.settings.description }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .breadcrumb-section .title{
+    margin: 0;
+    font-weight: var(--font-custom-black);
+    font-size: 30px;
+    line-height: var(  --font-custom-size--5xl);
+    letter-spacing: 0%;
+  }
+
+  .breadcrumb-section .description{
+    margin-block:33px 27px;
+    font-family: Roboto;
+    font-weight: var(--font-custom-normal);
+    font-size: var(--font-custom-size--sm);
+    line-height: 1.6;
+    letter-spacing: 0%;
+  }
+
+  .breadcrumb-section .description p{
+    max-width: 770px;
+    margin:0;
+  }
+
+  .breadcrumb-contain{
+    border-bottom: 1px solid #E9E9E9
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Breadcrumb",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"],
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "top_padding",
+      "label": "Top Padding",
+      "max": 40,
+      "min": 0,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom Padding",
+      "max": 40,
+      "min": 0,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumb"
+    }
+  ]
+}
+{% endschema %}

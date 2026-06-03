@@ -1,0 +1,269 @@
+<div class="mobile-bottom-navigation-section">
+  {% if section.blocks.size > 0 %}
+    <div class="mobile-bottom-nav">
+      {% for block in section.blocks %}
+        {% if block.type == 'navigation_item' %}
+          <a
+            href="{% if block.settings.open_category_drawer %}#{% else %}{{ block.settings.link }}{% endif %}"
+            class="mobile-bottom-nav__item{% if block.settings.open_category_drawer %} open-category-drawer{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.icon_svg != blank %}
+              <div class="mobile-bottom-nav__icon">
+                {{ block.settings.icon_svg }}
+              </div>
+            {% endif %}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="mobile-category-drawer">
+    <div class="mobile-category-drawer-header">
+      <h3>
+        {{ section.settings.category_drawer_heading }}
+      </h3>
+
+      <button type="button" class="mobile-category-drawer-close">
+        {{ 'close-icon.svg' | inline_asset_content }}
+      </button>
+    </div>
+
+    {% assign drawer_menu = linklists[section.settings.category_drawer_menu] %}
+
+    <div class="mobile-category-drawer-grid">
+      {% for link in drawer_menu.links %}
+        <a href="{{ link.url }}" class="mobile-category-card">
+          {% assign category_image = blank %}
+
+          {% for image_block in section.blocks %}
+            {% if image_block.type == 'category_image' %}
+              {% if image_block.settings.menu_title == link.title %}
+                {% assign category_image = image_block.settings.image %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+
+          {% if category_image != blank %}
+            {{
+              category_image
+              | image_url: width: 400
+              | image_tag: loading: 'lazy', class: 'mobile-category-card-image'
+            }}
+          {% endif %}
+
+          <div class="mobile-category-card-content">
+            <span class="mobile-category-card-title">
+              {{ link.title }}
+            </span>
+
+            <span class="mobile-category-card-arrow"> → </span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #0F202E;
+    box-shadow: 0px -6px 14px 0px #0000001A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3.2rem;
+    border-radius: 1rem 1rem 0 0;
+    z-index: 999;
+  }
+
+  .mobile-bottom-nav__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .mobile-bottom-nav__icon {
+    display: inline-flex
+  }
+
+  .mobile-category-drawer{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #F3F3F3;
+    z-index: 1001;
+    border-radius: 2rem 2rem 0 0;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: all .35s ease;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .mobile-category-drawer.active{
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .mobile-category-drawer-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 2rem 3.2rem;
+    border-bottom:1px solid #C7C7C7;
+  }
+
+  .mobile-category-drawer-header h3{
+    margin: 0;
+    color: #0F202E;
+    font-size: var(--font-custom-size--2xl);
+    font-weight: var(--font-custom-black);
+  }
+
+  .mobile-category-drawer-close {
+    display: inline-flex;
+    padding: unset;
+    border: unset;
+    background: unset;
+  }
+
+  .mobile-category-drawer-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2rem;
+    padding:3.2rem;
+  }
+
+  .mobile-category-card{
+    text-decoration:none;
+  }
+
+  .mobile-category-card-image{
+    width:100%;
+    height: auto;
+    display:block;
+    border-radius:.8rem;
+  }
+
+  .mobile-category-card-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:.8rem;
+  }
+
+  .mobile-category-card-title{
+    color:#0F202E;
+    font-size:1.4rem;
+    font-weight:600;
+  }
+
+  @media screen and (min-width: 751px) {
+    .mobile-bottom-nav {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const drawer = document.querySelector('.mobile-category-drawer');
+
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('.open-category-drawer');
+
+      if (trigger) {
+        e.preventDefault();
+
+        drawer.classList.add('active');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      if (e.target.closest('.mobile-category-drawer-close')) {
+        drawer.classList.remove('active');
+        document.body.classList.remove('overflow-hidden');
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Mobile Bottom Navigation",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Category Drawer Settings"
+    },
+    {
+      "type": "text",
+      "id": "category_drawer_heading",
+      "label": "Drawer Heading",
+      "default": "Shop by Category",
+      "info": "This heading will be displayed at the top of the category drawer."
+    },
+    {
+      "type": "link_list",
+      "id": "category_drawer_menu",
+      "label": "Category Drawer Menu",
+      "info": "Select the menu to display inside the category drawer."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "navigation_item",
+      "name": "Navigation Item",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "icon_svg",
+          "label": "SVG Code",
+          "info": "Paste the complete SVG code here."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Navigation Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_category_drawer",
+          "label": "Open Category Drawer",
+          "default": false,
+          "info": "Enable this option if this navigation item should open the category drawer instead of navigating to a link."
+        }
+      ]
+    },
+    {
+      "type": "category_image",
+      "name": "Category Image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu Item Title",
+          "info": "Example: Shop by Cleaning"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mobile Bottom Navigation"
+    }
+  ]
+}
+{% endschema %}

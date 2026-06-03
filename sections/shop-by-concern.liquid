@@ -1,0 +1,896 @@
+<section class="shop-concern section-{{ section.id }}">
+  <div class="shop-concern__container">
+    <div class="shop-concern__header page-width">
+      <div class="shop-concern__left">
+        {% if section.settings.subheading != blank %}
+          <p class="shop-concern__subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="shop-concern__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </div>
+
+      <div class="shop-concern__right">
+        {% if section.settings.description != blank %}
+          <p class="shop-concern__description">
+            {{ section.settings.description }}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- First Marquee Row -->
+    <div class="shop-concern__marquee shop-concern__marquee--row1">
+      <div class="shop-concern__track">
+        {% for i in (1..2) %}
+          {% for block in section.blocks %}
+            {% if block.settings.row_position == 'top' %}
+              {% assign collection = collections[block.settings.collection] %}
+              <a
+                href="{{ collection.url }}"
+                class="shop-concern__card"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.custom_image != blank %}
+                  <img
+                    src="{{ block.settings.custom_image | image_url: width: 800 }}"
+                    alt="{{ block.settings.custom_title | default: collection.title }}"
+                    width="800"
+                    height="500"
+                  >
+                {% elsif collection.featured_image %}
+                  <img
+                    src="{{ collection.featured_image | image_url: width: 800 }}"
+                    alt="{{ block.settings.custom_title | default: collection.title }}"
+                    width="800"
+                    height="500"
+                  >
+                {% endif %}
+
+                <div class="shop-concern__overlay">
+                  <h3>
+                    {% if block.settings.custom_title != blank %}
+                      {{ block.settings.custom_title }}
+                    {% else %}
+                      {{ collection.title }}
+                    {% endif %}
+                  </h3>
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Second Marquee Row -->
+    <div class="shop-concern__marquee shop-concern__marquee--row2">
+      <div class="shop-concern__track">
+        {% for i in (1..2) %}
+          {% for block in section.blocks %}
+            {% if block.settings.row_position == 'bottom' %}
+              {% assign collection = collections[block.settings.collection] %}
+              <a
+                href="{{ collection.url }}"
+                class="shop-concern__card"
+                {{ block.shopify_attributes }}
+              >
+                {% if block.settings.custom_image != blank %}
+                  <img
+                    src="{{ block.settings.custom_image | image_url: width: 800 }}"
+                    alt="{{ block.settings.custom_title | default: collection.title }}"
+                    width="800"
+                    height="500"
+                  >
+                {% elsif collection.featured_image %}
+                  <img
+                    src="{{ collection.featured_image | image_url: width: 800 }}"
+                    alt="{{ block.settings.custom_title | default: collection.title }}"
+                    width="800"
+                    height="500"
+                  >
+                {% endif %}
+
+                <div class="shop-concern__overlay">
+                  <h3>
+                    {% if block.settings.custom_title != blank %}
+                      {{ block.settings.custom_title }}
+                    {% else %}
+                      {{ collection.title }}
+                    {% endif %}
+                  </h3>
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    overflow: hidden;
+  }
+
+  .section-{{ section.id }} .shop-concern__header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+    align-items: start;
+  }
+
+  .section-{{ section.id }} .shop-concern__header > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+  }
+
+  .section-{{ section.id }}.in-view .shop-concern__header > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-{{ section.id }} .shop-concern__subheading {
+    color: #007DC4;
+    font-family: var(--font-heading-family);
+    font-size: var(--font-custom-size--2xs);
+    font-weight: var(--font-custom-bold);
+    line-height: calc(var(--font-custom-size--2xs) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+  }
+
+  .section-{{ section.id }} .shop-concern__heading {
+    background: linear-gradient(90deg, #1FA84F 0%, #007DC4 100%);
+    background-clip: text;
+    color: transparent;
+    font-size: calc(var(--font-custom-size--8xl) + 6px);
+    font-weight: var(--font-custom-black);
+    line-height: calc(var(--font-custom-size--8xl) + 6px + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    margin: 0;
+    max-width: 520px;
+  }
+
+  .section-{{ section.id }} .shop-concern__description {
+    color: #828282;
+    font-size: var(--font-custom-size--sm);
+    font-weight: var(--font-custom-normal);
+    line-height: calc(var(--font-custom-size--sm) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    margin: 0;
+  }
+
+  .section-{{ section.id }} .shop-concern__marquee {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(80px);
+    transition: transform 6.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 2s ease;
+  }
+
+  .section-{{ section.id }}.in-view .shop-concern__marquee--row1 {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .section-{{ section.id }}.in-view .shop-concern__marquee--row2 {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .section-{{ section.id }} .shop-concern__marquee--row1 {
+    transform: translateX(-100vw);
+  }
+
+  .section-{{ section.id }} .shop-concern__marquee--row2 {
+    transform: translateX(100vw);
+  }
+
+  .section-{{ section.id }} .shop-concern__marquee:last-child {
+    margin-bottom: unset;
+  }
+
+  .section-{{ section.id }} .shop-concern__track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+  }
+
+  {% comment %} .section-{{ section.id }} .shop-concern__marquee--row1 .shop-concern__track {
+    animation: marqueeLeft {{ section.settings.marquee_speed }}s linear infinite;
+  }
+
+  .section-{{ section.id }} .shop-concern__marquee--row2 .shop-concern__track {
+    animation: marqueeRight {{ section.settings.marquee_speed }}s linear infinite;
+  } {% endcomment %}
+
+  .section-{{ section.id }} .shop-concern__card {
+    position: relative;
+    display: block;
+    min-width: 530px;
+    width: 530px;
+    height: 260px;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .section-{{ section.id }} .shop-concern__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .section-{{ section.id }} .shop-concern__overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2;
+  }
+
+  .section-{{ section.id }} .shop-concern__overlay h3 {
+    color: #fff;
+    font-size: var(--font-custom-size--2xl);
+    font-weight: var(--font-custom-bold);
+    line-height: calc(var(--font-custom-size--2xl) + var(--font-size-line-height-custom-plus));
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  {% comment %} @keyframes marqueeLeft {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes marqueeRight {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  } {% endcomment %}
+
+  @media screen and (max-width: 1024px) {
+    .section-{{ section.id }} .shop-concern__header {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+
+    .section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mobile }}px 0 {{ section.settings.padding_bottom_mobile }}px;
+      overflow: hidden;
+    }
+
+    .section-{{ section.id }} .shop-concern__header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-{{ section.id }} .shop-concern__subheading {
+      font-size: var(--font-custom-size--sm);
+    }
+
+    .section-{{ section.id }} .shop-concern__heading {
+      font-size: var(--font-custom-size--5xl);
+      line-height: calc(var(--font-custom-size--5xl) + var(--font-size-line-height-custom-plus));
+      max-width: unset;
+    }
+
+    .section-{{ section.id }} .shop-concern__description {
+      font-size: var(--font-custom-size--xs);
+      line-height: calc(var(--font-custom-size--xs) + var(--font-size-line-height-custom-plus));
+    }
+
+    .section-{{ section.id }} .shop-concern__marquee {
+      margin-bottom: 10px;
+    }
+
+    .section-{{ section.id }} .shop-concern__track {
+      gap: 10px;
+    }
+
+    .section-{{ section.id }} .shop-concern__card {
+      min-width: 305px;
+      width: 305px;
+      height: 150px;
+    }
+
+    .section-{{ section.id }} .shop-concern__overlay {
+      bottom: 10px;
+      left: 10px;
+    }
+
+    .section-{{ section.id }} .shop-concern__overlay h3 {
+      font-size: var(--font-custom-size--sm);
+      line-height: calc(var(--font-custom-size--sm) + var(--font-size-line-height-custom-plus));
+    }
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const section = document.querySelector('.section-{{ section.id }}');
+  if (!section) return;
+
+  /* SECTION OBSERVER */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+
+          /*
+            FULL RESET every time user enters
+          */
+          section.classList.remove('in-view');
+
+          document.querySelectorAll('.shop-concern__marquee').forEach((marquee, index) => {
+            const track = marquee.querySelector('.shop-concern__track');
+            if (!track) return;
+
+            const halfWidth = track.scrollWidth / 2;
+            const isTopRow = index === 0;
+
+            /*
+              Reset all states
+            */
+            marquee.dataset.started = "";
+            marquee.dataset.entranceInitialized = "";
+            marquee.dataset.entranceComplete = "";
+
+            /*
+              Stop marquee immediately
+            */
+            marquee._animationRunning = false;
+
+            /*
+              Reset exact first-load positions
+            */
+            marquee._basePosition = isTopRow
+              ? -(halfWidth - marquee.offsetWidth)
+              : 0;
+
+            marquee._position = marquee._basePosition;
+
+            track.style.transform = `translate3d(${marquee._position}px,0,0)`;
+          });
+
+          /*
+            Force DOM reflow
+          */
+          void section.offsetWidth;
+
+          /*
+            Restart section animation
+          */
+          section.classList.add('in-view');
+
+          /*
+            Restart marquee entrance
+          */
+          document.querySelectorAll('.shop-concern__marquee').forEach((marquee) => {
+            marquee.dataset.started = "true";
+            marquee.dispatchEvent(new CustomEvent("startEntrance"));
+          });
+
+        } else {
+          section.classList.remove('in-view');
+        }
+      });
+    }, {
+      threshold: 0.05
+    });
+
+  observer.observe(section);
+
+  /* MARQUEE ROWS */
+  document.querySelectorAll('.shop-concern__marquee').forEach((marquee, index) => {
+    const track = marquee.querySelector('.shop-concern__track');
+    if (!track) return;
+
+    /* Duplicate once only */
+    if (!track.dataset.cloned) {
+      track.innerHTML += track.innerHTML;
+      track.dataset.cloned = "true";
+    }
+
+    const speed = {{ section.settings.marquee_speed }} * 0.15;
+
+    const isTopRow = index === 0;
+    const direction = isTopRow ? 1 : -1;
+
+    let isPaused = true; /* Paused until entrance fully completes */
+    let isDragging = false;
+    let startX = 0;
+    let startPosition = 0;
+    let animationRunning = false;
+
+    function getHalfWidth() {
+      return track.scrollWidth / 2;
+    }
+
+    const halfWidth = getHalfWidth();
+
+    let basePosition = isTopRow
+      ? -(halfWidth - marquee.offsetWidth)
+      : 0;
+
+    let position = basePosition;
+
+    function normalizePosition() {
+      if (position <= -halfWidth) {
+        position += halfWidth;
+      }
+
+      if (position > 0) {
+        position -= halfWidth;
+      }
+    }
+
+    function updateTrack() {
+      track.style.transform = `translate3d(${position}px,0,0)`;
+    }
+
+    /* Initial render */
+    updateTrack();
+
+    /*
+      MARQUEE LOOP
+      Starts ONLY after entrance completes
+    */
+    function animate() {
+      if (!animationRunning) return;
+
+      if (!isPaused && !isDragging) {
+        position += speed * direction;
+        normalizePosition();
+        updateTrack();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /*
+      ENTRANCE FIRST
+      MARQUEE AFTER
+    */
+    function startEntrance() {
+      const safeOffset = marquee.offsetWidth * 0.08;
+
+      const entranceStart = basePosition + (isTopRow ? -safeOffset : safeOffset);
+      const entranceEnd = basePosition;
+
+      const duration = 1500;
+      const startTime = performance.now();
+
+      position = entranceStart;
+      updateTrack();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+
+        const eased = 1 - Math.pow(1 - progress, 4);
+
+        position = entranceStart + ((entranceEnd - entranceStart) * eased);
+
+        updateTrack();
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          /*
+            FORCE exact final resting position
+          */
+          position = entranceEnd;
+          updateTrack();
+
+          /*
+            Stop all movement completely first
+          */
+          isPaused = true;
+
+          /*
+            Delay marquee start until entrance
+            is visually 100% settled
+          */
+          setTimeout(() => {
+            position = entranceEnd;
+            updateTrack();
+
+            isPaused = false;
+
+            if (!animationRunning) {
+              animationRunning = true;
+              animate();
+            }
+          }, 2800); /* small buffer for final render */
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    /* ENTRANCE TRIGGER */
+    marquee.addEventListener("startEntrance", () => {
+      if (marquee.dataset.entranceInitialized) return;
+
+      marquee.dataset.entranceInitialized = "true";
+
+      startEntrance();
+    });
+
+    /* HOVER PAUSE */
+    marquee.querySelectorAll('.shop-concern__card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        if (!isDragging) isPaused = true;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (!isDragging && marquee.dataset.entranceInitialized) {
+          isPaused = false;
+        }
+      });
+    });
+
+    /* MOUSE DRAG */
+    marquee.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      isPaused = true;
+      startX = e.clientX;
+      startPosition = position;
+      e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+
+      position = startPosition + (e.clientX - startX);
+
+      normalizePosition();
+      updateTrack();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+
+      isDragging = false;
+
+      if (marquee.dataset.entranceInitialized) {
+        isPaused = false;
+      }
+    });
+
+    /* TOUCH DRAG */
+    marquee.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      isPaused = true;
+      startX = e.touches[0].clientX;
+      startPosition = position;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+
+      position = startPosition + (e.touches[0].clientX - startX);
+
+      normalizePosition();
+      updateTrack();
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      if (!isDragging) return;
+
+      isDragging = false;
+
+      if (marquee.dataset.entranceInitialized) {
+        isPaused = false;
+      }
+    });
+  });
+});
+</script>
+
+{% comment %}
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const section = document.querySelector('.section-{{ section.id }}');
+    if (!section) return;
+
+    /* Section entrance observer */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          section.classList.add('in-view');
+        } else {
+          section.classList.remove('in-view');
+        }
+      });
+    }, {
+      threshold: 0.05
+    });
+
+    observer.observe(section);
+
+    /* Marquee rows */
+    document.querySelectorAll('.shop-concern__marquee').forEach((marquee, index) => {
+      const track = marquee.querySelector('.shop-concern__track');
+      if (!track) return;
+
+      /* Duplicate only once */
+      if (!track.dataset.cloned) {
+        track.innerHTML += track.innerHTML;
+        track.dataset.cloned = "true";
+      }
+
+      const speed = {{ section.settings.marquee_speed }} * 0.15;
+      const direction = index === 0 ? 1 : -1;
+
+      let position = direction > 0 ? -(track.scrollWidth / 2) : 0;
+      let isPaused = false;
+      let isDragging = false;
+      let startX = 0;
+      let startPosition = 0;
+      let animationStarted = false;
+
+      function getHalfWidth() {
+        return track.scrollWidth / 2;
+      }
+
+      function normalizePosition() {
+        const half = getHalfWidth();
+
+        if (position <= -half) {
+          position += half;
+        }
+
+        if (position > 0) {
+          position -= half;
+        }
+      }
+
+      function updateTrack() {
+        track.style.transform = `translate3d(${position}px, 0, 0)`;
+      }
+
+      function animate() {
+        if (!isPaused && !isDragging) {
+          position += speed * direction;
+          normalizePosition();
+          updateTrack();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* Hover Pause */
+      marquee.querySelectorAll('.shop-concern__card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          if (!isDragging) isPaused = true;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          if (!isDragging) isPaused = false;
+        });
+      });
+
+      /* Mouse Drag */
+      marquee.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        isPaused = true;
+        startX = e.clientX;
+        startPosition = position;
+        marquee.classList.add('dragging');
+        e.preventDefault();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+
+        const delta = e.clientX - startX;
+        position = startPosition + delta;
+
+        normalizePosition();
+        updateTrack();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+
+        isDragging = false;
+        isPaused = false;
+        marquee.classList.remove('dragging');
+      });
+
+      /* Touch Drag */
+      marquee.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        isPaused = true;
+        startX = e.touches[0].clientX;
+        startPosition = position;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+
+        const delta = e.touches[0].clientX - startX;
+        position = startPosition + delta;
+
+        normalizePosition();
+        updateTrack();
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        if (!isDragging) return;
+
+        isDragging = false;
+        isPaused = false;
+      });
+
+      /* Start animation once */
+      if (!animationStarted) {
+        setTimeout(() => {
+          animate();
+        }, 5000);
+
+        animationStarted = true;
+      }
+    });
+  });
+  </script>
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Shop By Concern",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "SHOP BY CONCERN"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find the right product for your needs"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover solutions tailored to your everyday needs across cleaning, hygiene, and pest control. From maintaining spotless spaces to ensuring safe and healthy environments, we’ve got you covered. Explore trusted products designed for both homes and businesses. Find the right solution with ease."
+    },
+    {
+      "type": "header",
+      "content": "Speed Control"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Marquee Speed",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top ( Mobile )",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom ( Mobile )",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "row_position",
+          "label": "Select Row Position",
+          "default": "top",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top Row"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom Row"
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title Override"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image Override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Concern"
+    }
+  ]
+}
+{% endschema %}

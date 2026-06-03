@@ -1,0 +1,200 @@
+{%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mob }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mob }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  .priority-wrapper.swiper-wrapper{
+    justify-content: center;
+    width:100%;
+    margin:0 auto;
+  }
+  .why-choose-us .priority {
+    background: #F8F8F8;
+    padding: 0 32px;
+    border-radius: 60px;
+    display: flex;
+    border: 1px solid #E9E9E9;
+    gap: 16px;
+    align-items: center;
+    width:auto;
+    height:61.4px;
+  }
+  .why-choose-us .feature_content p {
+    margin: 0;
+    padding: 0;
+    font-size:var(--font-custom-size--xs);
+    font-weight:var(--font-custom-normal);
+  }
+  .why-choose-us .priority img {
+    width: 35px;
+    height: 30px;
+    object-fit:contain;
+  }
+  /*  Mobile View  */
+  @media (max-width: 1024px) {
+    .priority-wrapper.swiper-wrapper{
+      justify-content: unset;
+      margin:0;
+    }
+  }
+  @media (max-width: 749px) {
+    .why-choose-us .priority {
+      gap:9px;
+      padding: 5px 12px;
+      height: 30px;
+      min-height: 30px;
+      max-height: 30px;
+    }
+    .why-choose-us .priority img{
+      width:14px;
+      height:14px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="why-choose-us section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="why-choose-us-content page-width">
+    <div class="priority-slider-container swiper">
+      <div class="priority-wrapper swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="priority swiper-slide">
+            {% if block.settings.icon != blank %}
+              <img src="{{ block.settings.icon | img_url: 'master' }}" loading="lazy" alt="{{ block.settings.title }}" width="100%" height="100%">
+            {% else %}
+              <div class="placeholder-icon">ICON</div>
+            {% endif %}
+            <div class="feature_content">
+              {% if block.settings.title != blank %}
+                <p>{{ block.settings.title }}</p>
+              {% endif %}
+              {% comment %} {% if block.settings.description != blank %}
+                {% if block.settings.title == "Experts Support" %}
+                  <p><a href="tel:{{ block.settings.description }}">{{ block.settings.description }}</a></p>
+                {% else %}
+                  <p>{{ block.settings.description }}</p>
+                {% endif %}
+              {% endif %} {% endcomment %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {% comment %} <div class="swiper-pagination priority-swiper-pagination"></div> {% endcomment %}
+    </div>
+  </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      new Swiper(".why-choose-us-content .priority-slider-container", {
+        slidesPerView: "auto",
+        spaceBetween: 8,
+        loop: false,
+        freemode:true,
+        breakpoints: {
+          768: {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+          },
+        },
+      });
+    });
+</script>
+{% schema %}
+{
+  "name": "Why Choose Us",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mob",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "padding top mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mob",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "padding bottom mobile",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Feature Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Title",
+          "default": "Free Shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Futures",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

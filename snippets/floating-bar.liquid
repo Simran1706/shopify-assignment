@@ -1,0 +1,133 @@
+<style>
+  .sticky-product-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      border: 1px solid #DBDBDB;
+      width: 100%;
+      background: #fff;
+      z-index: 999;
+      padding: 10px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0px -6px 14px 0px #00000012;
+    }
+
+    .sticky-product-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .sticky-product-image img {
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #354A55;
+      height: 60px;
+      width: 60px;
+    }
+
+    .sticky-price-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    body {
+      padding-bottom: 110px;
+    }
+    .price-floating {
+        width: 230px;
+    }
+    .sticky-price-clone .price-item--sale{
+        font-size:var(--font-custom-size--lg);
+    }
+    .sticky-price-clone .price-item--regular{
+            font-size:var(--font-custom-size--sm);
+    }
+    .bar-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+    @media(max-width:768px){
+
+    .sticky-product-bar {
+        flex-direction: column;
+        gap: 10px;
+        place-items: start;
+    }
+    .sticky-product-content h4{
+      font-size:var( --font-custom-size--sm);
+    }
+    .sticky-price-clone .price-item--sale{
+        font-size:var(--font-custom-size--sm);
+    }
+    .bar-container{
+      display: block;
+    }
+    .sticky-product-bar{
+     padding: 16px 16px 68px 16px;
+    }
+    .sticky-product-image img {
+    height: 44px;
+    width: 44px;
+   }
+   .price-floating {
+    width: 180px;
+}
+  }
+</style>
+<div class="sticky-product-bar">
+  <div class="sticky-product-left">
+    <div class="sticky-product-image">
+      <img
+        src="{{ product.featured_image | image_url: width: 100 }}"
+        alt="{{ product.title }}"
+        width="60"
+        height="60"
+      >
+    </div>
+    <div class="bar-container">
+      <div class="sticky-product-content">
+        <h4>{{ product.title }}</h4>
+      </div>
+      <div class="sticky-price-wrapper">
+        <div class="sticky-price-clone"></div>
+      </div>
+    </div>
+  </div>
+  <div class="price-floating">
+    {%- render 'buy-buttons',
+      block: block,
+      product: product,
+      product_form_id: product_form_id,
+      section_id: section.id,
+      show_pickup_availability: true
+    -%}
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    function updateStickyPrice() {
+      const mainPrice = document.querySelector('#price-{{ section.id }}');
+
+      const stickyPrice = document.querySelector('.sticky-price-clone');
+
+      if (mainPrice && stickyPrice) {
+        stickyPrice.innerHTML = mainPrice.innerHTML;
+      }
+    }
+
+    updateStickyPrice();
+
+    document.addEventListener('change', () => {
+      setTimeout(updateStickyPrice, 100);
+    });
+  });
+</script>

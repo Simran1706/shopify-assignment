@@ -1,0 +1,282 @@
+<section class="industry-tabs">
+  {% if section.settings.subheading != blank %}
+    <p class="subheading">
+      {{ section.settings.subheading }}
+    </p>
+  {% endif %}
+
+  {% if section.settings.heading != blank %}
+    <h2 class="heading">
+      {{ section.settings.heading }}
+    </h2>
+  {% endif %}
+
+  <div class="tabs">
+    {% for block in section.blocks %}
+      <button
+        class="tab-btn {% if forloop.first %}active{% endif %}"
+        data-tab="tab-{{ block.id }}"
+      >
+        {{ block.settings.tab_title }}
+      </button>
+    {% endfor %}
+  </div>
+
+  {% for block in section.blocks %}
+    <div
+      id="tab-{{ block.id }}"
+      class="tab-content {% if forloop.first %}active{% endif %}"
+    >
+      <div class="slider-wrapper">
+        <div class="swiper swiper-{{ block.id }}">
+          <div class="swiper-wrapper">
+            {% for product in block.settings.collection.products limit: 8 %}
+              <div class="swiper-slide">
+                {% render 'card-product', card_product: product %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="swiper-button-prev swiper-prev-{{ block.id }}">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="-0.5" y="0.5" width="39" height="39" rx="19.5" transform="matrix(-1 0 0 1 39 0)" fill="#F3F3F3" fill-opacity="0.6" stroke="#0F202E"/>
+            <path d="M16.8 24L12.8 20L16.8 16M12.8 20H27.2" stroke="#0F202E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="swiper-button-next swiper-next-{{ block.id }}">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.5" y="0.5" width="39" height="39" rx="19.5" fill="#F3F3F3" fill-opacity="0.6" stroke="#0F202E"/>
+            <path d="M23.1998 24L27.1998 20L23.1998 16M27.1998 20H12.7998" stroke="#0F202E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<style>
+  .industry-tabs{
+    padding-top:{{ section.settings.padding_top_desktop }}px;
+    padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    padding-left:80px;
+    padding-right:80px;
+  }
+
+    .subheading{
+      text-align:center;
+      font-size:var(--font-custom-size--2xs);
+      font-weight:700;
+      color:#007DC4;
+      line-height:20px;
+      margin-bottom: 15px;
+      margin-top: 0;
+      text-transform:uppercase;
+    }
+
+    .heading{
+      text-align: center;
+      color: #223F56;
+      font-weight: 900;
+      margin: 0 0 32px;
+    }
+
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-bottom:30px;
+    }
+
+    .tab-btn{
+      padding: 12.67px 30px;
+      border-radius: 30px;
+      border: 1px solid #A7A7A7;
+      background: #F8F8F8;
+      cursor: pointer;
+      color: #A7A7A7;
+      font-size: var(--font-custom-size--sm);
+      text-transform: uppercase;
+      line-height: 100%;
+      font-weight: 700;
+      font-family:var(--font-heading-family);
+    }
+
+    .tab-btn.active{
+    background: #354A55;
+    color: #fff;
+    border-color: #354A55;
+    }
+
+    .tab-content{
+      display:none;
+    }
+
+    .tab-content.active{
+      display:block;
+    }
+
+    .slider-wrapper{
+      position:relative;
+    }
+
+    @media(max-width:767px){
+
+      .heading{
+        font-size:var(--font-custom-size--xl);
+        margin-bottom: 15px;
+      }
+      .subheading{
+        margin-bottom:0;
+     }
+
+      .arrow{
+        display:none;
+      }
+    .tab-btn {
+        padding: 12px 16px;
+        font-size:var(--font-custom-size--2xs);
+    }
+    .tabs {
+        gap: 8px;
+        margin-bottom:16px;
+    }
+  .industry-tabs{
+    padding-top:{{ section.settings.padding_top_mobile }}px;
+    padding-bottom:{{ section.settings.padding_bottom_mobile }}px;
+    padding-left:15px;
+    padding-right:15px;
+  }
+    }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach((tab) => {
+
+      tab.addEventListener('click', function () {
+
+        tabs.forEach((btn) => btn.classList.remove('active'));
+        contents.forEach((content) => content.classList.remove('active'));
+
+        tab.classList.add('active');
+
+        document
+          .getElementById(tab.dataset.tab)
+          .classList.add('active');
+
+      });
+
+    });
+
+    {% for block in section.blocks %}
+
+      new Swiper('.swiper-{{ block.id }}', {
+        slidesPerView:1.2,
+        spaceBetween:15,
+
+        navigation:{
+         nextEl: ".swiper-button-next.swiper-next-{{ block.id }}",
+         prevEl: ".swiper-button-prev.swiper-prev-{{ block.id }}",
+        },
+
+        breakpoints:{
+          768:{
+            slidesPerView:2,
+            spaceBetween:20
+          },
+          1024:{
+            slidesPerView:4,
+            spaceBetween:25
+          }
+        }
+      });
+
+    {% endfor %}
+
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Industry Tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "DISCOVER PROFESSIONAL CLEANING SOLUTIONS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Cleaning Solutions by Industry"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Industrial"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "collections Tabs"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping for orders above SGD $180",
+            "link": ""
+          }
+        },
+        "announcement_6rFWdA": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping for orders above SGD $180",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0",
+        "announcement_6rFWdA"
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-4def4613-aeb8-441d-b0d1-a0e57d3c21b5",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_image_PicnNe": {
+          "type": "mega_menu_image",
+          "settings": {
+            "parent_menu": "Shop by Cleaning",
+            "child_menu": "Floor Care"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_image_PicnNe"
+      ],
+      "settings": {
+        "logo_position": "middle-left",
+        "mobile_logo_position": "left",
+        "menu": "main-menu",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "color_scheme": "scheme-af47a591-3837-48af-9e54-b7e4e9efca8f",
+        "menu_color_scheme": "scheme-af47a591-3837-48af-9e54-b7e4e9efca8f",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "header_contact_email": "contact@rentokil-initial.com",
+        "header_contact_phone": "+65 1234 5678",
+        "margin_bottom": 0,
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

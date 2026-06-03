@@ -1,0 +1,150 @@
+<style>
+
+    .header-search-wrapper.desktop-search {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search-wrapper.mobile-search {
+      display: none;
+    }
+
+    .header-search-wrapper .search__input_1::placeholder{
+      color: #828282;
+    }
+
+    .header-search-wrapper .search__input_1 {
+      width: 270px;
+      height: 40px;
+      border-radius: 60px;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-custom-normal);
+      font-size: 12px;
+      background-color: #FFFFFF;
+      color: #0F202E;
+      padding: 0 85px 0 15px;
+      border: none;
+      border-bottom: 1px solid #E2E2E2;
+      outline: 0;
+    }
+
+    .header-search-wrapper .search__input_1:focus-visible{
+      box-shadow: none;
+    }
+
+    .header-search-wrapper .search__button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: -40px;
+    }
+
+    .header-search-wrapper .search__button .svg-wrapper svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .header-search-wrapper .custom-search-bar:hover.custom-search-bar:after{
+      box-shadow: none;
+    }
+    .header-search-wrapper .custom-search-bar:after{
+      box-shadow: none;
+    }
+
+    .header-search-wrapper input[type="search"]::-webkit-search-cancel-button {
+        display: none;
+    }
+
+    .header-search-wrapper .field__button{
+        height: 35px;
+    }
+
+    @media only screen and (max-width: 1280px) {
+      .header-search-wrapper .search__input_1 {
+        width: 200px;
+      }
+    }
+
+    @media only screen and (max-width: 1199px) {
+      .header-search-wrapper .search__input_1 {
+        width: 270px;
+      }
+    }
+
+    @media screen and (max-width: 750px){
+      .header-search-wrapper.desktop-search{
+        display: none;
+      }
+      .header-search-wrapper.mobile-search{
+        display: block;
+        background-color: #FFFFFF;
+        padding: .8rem 1.5rem;
+        width: 100%;
+        max-width: 100%;
+      }
+      .header-search-wrapper.mobile-search .search__input_1{
+        width: 100%;
+        max-width: 100%;
+        border: 1px solid #E2E2E2;
+      }
+    }
+</style>
+
+<div class="header-search-wrapper {{ custom_class }} {{ search_type }}">
+  {%- if settings.predictive_search_enabled -%}
+    <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+  {%- else -%}
+    <search-form class="search-modal__form">
+  {%- endif -%}
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+    <div class="field custom-search-bar">
+      <input
+        class="search__input_1"
+        id="{{ input_id }}"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="Search for Hand Hygiene"
+        {%- if settings.predictive_search_enabled -%}
+          role="combobox"
+          aria-expanded="false"
+          aria-owns="predictive-search-results"
+          aria-controls="predictive-search-results"
+          aria-haspopup="listbox"
+          aria-autocomplete="list"
+          autocorrect="off"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        {%- endif -%}
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button
+        type="reset"
+        class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+        aria-label="{{ 'general.search.reset' | t }}"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-reset.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+        <span class="svg-wrapper">{{ 'search-icon.svg' | inline_asset_content }}</span>
+      </button>
+    </div>
+
+    {%- if settings.predictive_search_enabled -%}
+      <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+        {% comment %} {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%} {% endcomment %}
+      </div>
+
+      <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+    {%- endif -%}
+  </form>
+
+  {%- if settings.predictive_search_enabled -%}
+    </predictive-search>
+  {%- else -%}
+    </search-form>
+  {%- endif -%}
+</div>

@@ -1,0 +1,537 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="bundle-builder page-width section-{{ section.id }}-padding">
+  <div class="bundle-header text-center">
+    <h2 class="product-category-section-heading">{{ section.settings.heading }}</h2>
+    <div class="bundle-counter-wrapper">
+      <div class="bundle-usage">
+        <span class="count-label">Selected:</span>
+        <span id="bundle-count" class="count-number">0</span>
+        <span class="count-divider">/</span>
+        <span id="bundle-limit" class="count-total">{{ section.settings.bundle_limit }}</span>
+      </div>
+      <div class="progress-bar-container">
+        <div id="bundle-progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="bundle-status-msg" class="status-msg">Choose {{ section.settings.bundle_limit }} bars to complete your box!</p>
+    </div>
+  </div>
+
+  <!-- Slider Wrapper Container -->
+  <div class="bundle-slider-outer-wrapper">
+    <!-- Premium Custom Buttons (Not Boring Default) -->
+    <div class="swiper-button-prev "> 
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="-0.5" y="0.5" width="39" height="39" rx="19.5" transform="matrix(-1 0 0 1 39 0)" fill="#F3F3F3" stroke="#E2E2E2"/>
+              <path d="M16.8002 24L12.8002 20L16.8002 16M12.8002 20H27.2002" stroke="#0F202E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg></div>
+    <div class="swiper-button-next">
+           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="0.5" width="39" height="39" rx="19.5" fill="#F3F3F3" stroke="#E2E2E2"/>
+              <path d="M23.1998 24L27.1998 20L23.1998 16M27.1998 20H12.7998" stroke="#0F202E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+    </div>
+
+    <div class="swiper bundleSwiper dynamic-slider-layout">
+      <div class="swiper-wrapper">
+        {%- for product in section.settings.product_list -%}
+          <div class="swiper-slide height-auto-slide">
+            <div class="bundle-card" data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+              <div class="bundle-card__image">
+                <img src="{{ product.featured_image | img_url: '400x400', crop: 'center' }}" alt="{{ product.title }}" loading="lazy">
+              </div>
+              <div class="bundle-card__info">
+                <h3 class="h4">{{ product.title }}</h3>
+                <p class="bundle-card__price">{{ product.price | money }}</p>
+                <div class="bundle-card__controls">
+                  <button type="button" class="qty-btn minus" aria-label="Decrease">
+                    {{ 'icon-minus.svg' | inline_asset_content }}
+                  </button>
+                  <span class="item-qty">0</span>
+                  <button type="button" class="qty-btn plus" aria-label="Increase">
+                    {{ 'icon-plus.svg' | inline_asset_content }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="bundle-sticky-footer">
+    <div class="footer-content page-width">
+       <div class="bundle-summary-total">
+         <strong>Pack Progress:</strong> <span id="footer-count">0</span> / {{ section.settings.bundle_limit }}
+       </div>
+       <button id="add-bundle-btn" class="button button--primary" disabled>
+         <span>ADD PACK TO CART</span>
+       </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bundle Builder",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build Your Own 12-Pack"
+    },
+    {
+      "type": "number",
+      "id": "bundle_limit",
+      "label": "Bundle Size",
+      "default": 12
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Flavors to Include"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Builder"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+/* --- PREMIUM STYLING & SLIDER ALIGNMENTS --- */
+:root {
+  --b-black: #121212;
+  --b-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --b-shadow-md: 0 16px 32px rgba(0, 0, 0, 0.08);
+  --b-transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.bundle-builder { 
+  padding-left: 2rem; 
+  padding-right: 2rem; 
+  font-family: inherit;
+  position: relative;
+}
+
+.bundle-header { 
+  margin-bottom: 5rem; 
+}
+
+h2.product-category-section-heading {
+    text-align: center;
+    margin: 0;
+    padding-bottom: 30px;
+}
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  display: none !important;
+  content: none !important;
+}
+.bundle-counter-wrapper { 
+  max-width: 550px; 
+  margin: 0 auto; 
+  background: #ffffff; 
+  padding: 30px; 
+  border-radius: 24px; 
+  border: 1px solid #f0f0f0; 
+  box-shadow: var(--b-shadow-sm);
+}
+
+.bundle-usage { 
+  display: flex !important; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 10px; 
+  margin-bottom: 20px; 
+}
+
+.count-label { 
+  font-size: 1.5rem; 
+  color: #64748b; 
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.count-number { 
+  font-size: 4.2rem; 
+  font-weight: 900; 
+  color: var(--b-black); 
+  line-height: 1;
+}
+
+.count-divider, .count-total { 
+  font-size: 2.4rem; 
+  color: #cbd5e1; 
+  font-weight: 700; 
+}
+
+.status-msg { 
+  margin-top: 16px; 
+  font-size: 1.4rem; 
+  font-weight: 600; 
+  color: #475569; 
+}
+
+/* Premium Progress Bar */
+.progress-bar-container { 
+  display: block !important;
+  height: 10px; 
+  background: #f1f5f9; 
+  border-radius: 20px; 
+  overflow: hidden; 
+  position: relative; 
+}
+
+.progress-fill { 
+  display: block !important;
+  height: 100%; 
+  background: linear-gradient(90deg, var(--b-black) 0%, #475569 100%); 
+  width: 0%; 
+  border-radius: 20px; 
+  transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1); 
+}
+
+.bundle-slider-outer-wrapper {
+  position: relative;
+  padding: 0 45px;
+  margin: 0 auto;
+}
+
+.dynamic-slider-layout {
+  width: 100%;
+}
+.height-auto-slide {
+  height: auto !important; 
+}
+
+.bundle-card { 
+  border: 1px solid #e2e8f0; 
+  border-radius: 20px; 
+  overflow: hidden; 
+  text-align: center; 
+  background: #fff; 
+  transition: var(--b-transition);
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  height: 100%;
+}
+.bundle-card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: var(--b-shadow-md);
+}
+
+.bundle-card__image { 
+  background: #f8fafc; 
+  overflow: hidden; 
+  position: relative; 
+  aspect-ratio: 1/1; 
+  display: flex !important; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+.bundle-card__image img { 
+  width: 90%; 
+  height: 90%; 
+  object-fit: contain; 
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); 
+}
+
+.bundle-card:hover .bundle-card__image img { 
+  transform: scale(1.06); 
+}
+
+.bundle-card__info { 
+  padding: 2.5rem 2rem; 
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.bundle-card__info h3 { 
+  font-size: 1.6rem; 
+  margin: 0 0 6px 0; 
+  font-weight: 700; 
+  line-height: 1.4;
+  color: var(--b-black);
+}
+
+.bundle-card__price { 
+  font-size: 1.4rem; 
+  color: #64748b; 
+  margin: 0 0 20px 0; 
+  font-weight: 600; 
+}
+
+.bundle-card__controls { 
+  display: flex !important; 
+  align-items: center; 
+  justify-content: space-between; 
+  background: #f1f5f9; 
+  border-radius: 100px; 
+  padding: 6px 8px; 
+  width: 100%;
+  max-width: 140px; 
+  margin: auto auto 0 auto;
+  border: 1px solid transparent;
+  transition: var(--b-transition);
+}
+
+.bundle-card:hover .bundle-card__controls { 
+  background: #ffffff; 
+  border-color: #cbd5e1; 
+}
+
+.qty-btn { 
+  border: none; 
+  cursor: pointer; 
+  background:transparent;
+}
+
+.qty-btn svg { 
+  width: 12px; 
+  height: 12px; 
+  fill: currentColor; 
+}
+
+.item-qty { 
+  font-weight: 800; 
+  font-size: 1.6rem; 
+  min-width: 28px; 
+  color: var(--b-black); 
+}
+
+.bundle-sticky-footer {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 1000px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 1.6rem 3.2rem;
+  z-index: 999;
+  border-radius: 100px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 20px;
+}
+
+.bundle-summary-total { 
+  font-size: 1.6rem; 
+  color: #475569; 
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bundle-summary-total span { 
+  font-weight: 900; 
+  color: var(--b-black); 
+  font-size: 2.2rem;
+}
+
+#add-bundle-btn { 
+  min-width: 240px; 
+  font-weight: 700; 
+  justify-content: center;
+  cursor: pointer;
+}
+button#add-bundle-btn span {
+    color: #fff;
+}
+#add-bundle-btn:hover:not(:disabled) {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#add-bundle-btn:disabled { 
+  background: #cbd5e1; 
+  color: #94a3b8; 
+  cursor: not-allowed; 
+  transform: none; 
+  box-shadow: none;
+}
+
+/* Responsive Swiper Rules & Fallbacks */
+@media (max-width: 768px) { 
+  .bundle-slider-outer-wrapper { padding: 0 5px; }
+  .bundle-nav-btn { display: none !important; } /* Hidden on mobile for clean look, touch swipe is natural */
+  .bundle-sticky-footer {
+    bottom: 12px;
+    width: calc(100% - 24px);
+    padding: 12px 20px;
+    border-radius: 20px;
+  }
+  .footer-content { flex-direction: row; justify-content: space-between; gap: 10px; }
+  .bundle-summary-total { font-size: 1.3rem; }
+  .bundle-summary-total span { font-size: 1.8rem; }
+  #add-bundle-btn { min-width: 140px; height: 44px; font-size: 1.3rem; padding: 0 15px; }
+}
+
+@media (max-width: 480px) { 
+  .bundle-counter-wrapper { padding: 20px; }
+  .count-number { font-size: 3.2rem; }
+  .bundle-card__info { padding: 1.5rem 1rem; }
+  .bundle-card__info h3 { font-size: 1.4rem; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Ultra-Smooth Swiper Slider Configuration
+  const swiperInstance = new Swiper('.bundleSwiper', {
+    slidesPerView: 1.25,
+    spaceBetween: 16,
+    grabCursor: true,
+    resistanceRatio: 0.85,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+      576: { slidesPerView: 2, spaceBetween: 20 },
+      834: { slidesPerView: 3, spaceBetween: 24 },
+      1200: { slidesPerView: 4, spaceBetween: 30 }
+    }
+  });
+
+  const limit = parseInt(document.getElementById('bundle-limit').textContent);
+  const countDisplay = document.getElementById('bundle-count');
+  const footerCountDisplay = document.getElementById('footer-count');
+  const progressFill = document.getElementById('bundle-progress-fill');
+  const addBtn = document.getElementById('add-bundle-btn');
+  const statusMsg = document.getElementById('bundle-status-msg');
+  
+  let currentTotal = 0;
+  let selectedItems = {};
+
+  document.querySelectorAll('.bundle-card').forEach(card => {
+    const variantId = card.getAttribute('data-variant-id');
+    const qtySpan = card.querySelector('.item-qty');
+    
+    card.querySelector('.qty-btn.plus').addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevents accidental slides on slider click
+      if (currentTotal < limit) {
+        currentTotal++;
+        selectedItems[variantId] = (selectedItems[variantId] || 0) + 1;
+        qtySpan.innerText = selectedItems[variantId];
+        updateUI();
+      }
+    });
+
+    card.querySelector('.qty-btn.minus').addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevents accidental slides on slider click
+      if (selectedItems[variantId] > 0) {
+        currentTotal--;
+        selectedItems[variantId]--;
+        qtySpan.innerText = selectedItems[variantId];
+        if (selectedItems[variantId] === 0) delete selectedItems[variantId];
+        updateUI();
+      }
+    });
+  });
+
+  function updateUI() {
+    countDisplay.innerText = currentTotal;
+    footerCountDisplay.innerText = currentTotal;
+    progressFill.style.width = (currentTotal / limit) * 100 + '%';
+    addBtn.disabled = (currentTotal !== limit);
+    if(statusMsg) statusMsg.innerText = currentTotal === limit ? "Your pack is ready! 🎉" : `Add ${limit - currentTotal} more bars.`;
+  }
+
+  function refreshCartDrawer() {
+    fetch(`${window.Shopify.routes.root}cart?sections=cart-drawer,cart-icon-bubble`)
+      .then(res => res.json())
+      .then(sections => {
+        const parser = new DOMParser();
+        
+        const drawerHtml = parser.parseFromString(sections['cart-drawer'], 'text/html');
+        const newDrawerContent = drawerHtml.querySelector('#CartDrawer');
+        const currentDrawer = document.querySelector('#CartDrawer');
+        
+        if (newDrawerContent && currentDrawer) {
+          currentDrawer.innerHTML = newDrawerContent.innerHTML;
+          
+          const cartDrawerElement = document.querySelector('cart-drawer');
+          if (cartDrawerElement) {
+            cartDrawerElement.classList.remove('is-empty');
+            cartDrawerElement.classList.add('active'); 
+          }
+          document.body.classList.add('overflow-hidden');
+        }
+
+        const bubbleHtml = parser.parseFromString(sections['cart-icon-bubble'], 'text/html');
+        const oldBubbleContainer = document.querySelector('#cart-icon-bubble');
+        if (oldBubbleContainer) {
+          oldBubbleContainer.innerHTML = bubbleHtml.body.innerHTML;
+        }
+      });
+  }
+
+  addBtn.addEventListener('click', function() {
+    addBtn.setAttribute('disabled', 'true');
+    addBtn.innerText = 'ADDING...';
+
+    let itemsArray = [];
+    for (let id in selectedItems) {
+      itemsArray.push({ id: parseInt(id), quantity: selectedItems[id] });
+    }
+
+    fetch(window.Shopify.routes.root + 'cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: itemsArray })
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log('Bundle added:', data);
+      refreshCartDrawer(); 
+    })
+    .catch(err => alert('Error adding to cart'))
+    .finally(() => {
+      addBtn.innerText = 'ADD PACK TO CART';
+      addBtn.removeAttribute('disabled');
+    });
+  });
+});
+</script>

@@ -1,0 +1,157 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "mobile_bottom_navigation_eCnBQV": {
+      "type": "mobile-bottom-navigation",
+      "blocks": {
+        "navigation_item_hVzyGW": {
+          "type": "navigation_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<path d=\"M16.6666 14.1666V9.54328C16.6666 9.098 16.6662 8.87523 16.6121 8.66803C16.5641 8.48441 16.4853 8.31065 16.3787 8.15362C16.2584 7.97643 16.0912 7.8295 15.7561 7.53628L11.7561 4.03628C11.1339 3.49187 10.8228 3.21981 10.4727 3.11627C10.1642 3.02504 9.83543 3.02504 9.52693 3.11627C9.1771 3.21973 8.86646 3.49154 8.24522 4.03512L4.2439 7.53628C3.90879 7.8295 3.74162 7.97643 3.62134 8.15362C3.51475 8.31065 3.43538 8.48441 3.38739 8.66803C3.33325 8.87523 3.33325 9.09799 3.33325 9.54328V14.1666C3.33325 14.9431 3.33325 15.3313 3.46012 15.6375C3.62928 16.0459 3.95352 16.3708 4.3619 16.5399C4.66818 16.6668 5.05647 16.6668 5.83304 16.6668C6.60961 16.6668 6.99832 16.6668 7.30461 16.5399C7.71299 16.3708 8.03714 16.046 8.2063 15.6376C8.33317 15.3313 8.33325 14.9431 8.33325 14.1665V13.3332C8.33325 12.4127 9.07944 11.6665 9.99992 11.6665C10.9204 11.6665 11.6666 12.4127 11.6666 13.3332V14.1665C11.6666 14.9431 11.6666 15.3313 11.7935 15.6376C11.9626 16.046 12.2869 16.3708 12.6952 16.5399C13.0015 16.6668 13.3898 16.6668 14.1664 16.6668C14.9429 16.6668 15.3317 16.6668 15.6379 16.5399C16.0463 16.3708 16.3705 16.0459 16.5396 15.6375C16.6665 15.3313 16.6666 14.9431 16.6666 14.1666Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+            "link": "/",
+            "open_category_drawer": false
+          }
+        },
+        "navigation_item_Ep6736": {
+          "type": "navigation_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<path d=\"M3.46012 12.695C3.33325 13.0013 3.33325 13.3896 3.33325 14.1661C3.33325 14.9427 3.33325 15.3314 3.46012 15.6377C3.62928 16.0461 3.95352 16.3702 4.3619 16.5394C4.66818 16.6663 5.05647 16.6663 5.83304 16.6663C6.6096 16.6663 6.99832 16.6663 7.30461 16.5394C7.71299 16.3702 8.03714 16.0459 8.2063 15.6375C8.33317 15.3312 8.33317 14.9429 8.33317 14.1663C8.33317 13.3898 8.33317 13.0013 8.2063 12.695C8.03714 12.2866 7.71299 11.9624 7.30461 11.7932C6.99832 11.6663 6.60961 11.6663 5.83304 11.6663C5.05647 11.6663 4.66818 11.6663 4.3619 11.7932C3.95352 11.9624 3.62928 12.2866 3.46012 12.695Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M11.7935 4.36165C11.6666 4.66794 11.6666 5.05622 11.6666 5.83279C11.6666 6.60936 11.6666 6.99808 11.7935 7.30436C11.9626 7.71274 12.2869 8.0369 12.6952 8.20605C13.0015 8.33292 13.3898 8.33292 14.1664 8.33292C14.9429 8.33292 15.3317 8.33292 15.6379 8.20605C16.0463 8.0369 16.3705 7.71253 16.5396 7.30415C16.6665 6.99786 16.6665 6.60957 16.6665 5.83301C16.6665 5.05644 16.6665 4.66794 16.5396 4.36165C16.3705 3.95327 16.0463 3.62903 15.6379 3.45988C15.3317 3.33301 14.9429 3.33301 14.1664 3.33301C13.3898 3.33301 13.0015 3.33301 12.6952 3.45988C12.2869 3.62903 11.9626 3.95327 11.7935 4.36165Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M3.46012 4.36165C3.33325 4.66794 3.33325 5.05622 3.33325 5.83279C3.33325 6.60936 3.33325 6.99808 3.46012 7.30436C3.62928 7.71274 3.95352 8.0369 4.3619 8.20605C4.66818 8.33292 5.05647 8.33292 5.83304 8.33292C6.6096 8.33292 6.99832 8.33292 7.30461 8.20605C7.71299 8.0369 8.03714 7.71253 8.2063 7.30415C8.33317 6.99786 8.33317 6.60957 8.33317 5.83301C8.33317 5.05644 8.33317 4.66794 8.2063 4.36165C8.03714 3.95327 7.71299 3.62903 7.30461 3.45988C6.99832 3.33301 6.60961 3.33301 5.83304 3.33301C5.05647 3.33301 4.66818 3.33301 4.3619 3.45988C3.95352 3.62903 3.62928 3.95327 3.46012 4.36165Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M11.7935 12.695C11.6666 13.0013 11.6666 13.3896 11.6666 14.1661C11.6666 14.9427 11.6666 15.3314 11.7935 15.6377C11.9626 16.0461 12.2869 16.3702 12.6952 16.5394C13.0015 16.6663 13.3898 16.6663 14.1664 16.6663C14.9429 16.6663 15.3317 16.6663 15.6379 16.5394C16.0463 16.3702 16.3705 16.0459 16.5396 15.6375C16.6665 15.3312 16.6665 14.9429 16.6665 14.1663C16.6665 13.3898 16.6665 13.0013 16.5396 12.695C16.3705 12.2866 16.0463 11.9624 15.6379 11.7932C15.3317 11.6663 14.9429 11.6663 14.1664 11.6663C13.3898 11.6663 13.0015 11.6663 12.6952 11.7932C12.2869 11.9624 11.9626 12.2866 11.7935 12.695Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+            "link": "#",
+            "open_category_drawer": true
+          }
+        },
+        "navigation_item_DM4HUq": {
+          "type": "navigation_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"30\" height=\"27\" viewBox=\"0 0 30 27\" fill=\"none\">\n<path d=\"M9.37059 7.71875H7.82815C6.18862 7.71875 5.36954 7.71875 4.78641 8.06053C4.27468 8.36046 3.88133 8.83424 3.67592 9.39931C3.442 10.0428 3.57665 10.8684 3.84585 12.5188L3.84641 12.5219L5.02385 19.7406C5.22359 20.9652 5.32411 21.5777 5.62314 22.0372C5.88672 22.4422 6.25673 22.7624 6.69104 22.9615C7.18374 23.1874 7.79097 23.1875 9.00592 23.1875H19.8279C21.0429 23.1875 21.6497 23.1874 22.1424 22.9615C22.5767 22.7624 22.947 22.4422 23.2106 22.0372C23.5096 21.5777 23.6096 20.9652 23.8093 19.7406L24.9868 12.5219L24.9879 12.5169C25.2569 10.8677 25.3915 10.0426 25.1577 9.39931C24.9523 8.83424 24.5598 8.36046 24.0481 8.06053C23.465 7.71875 22.6446 7.71875 21.005 7.71875H19.4629M9.37059 7.71875H19.4629M9.37059 7.71875C9.37059 4.87103 11.6298 2.5625 14.4168 2.5625C17.2037 2.5625 19.4629 4.87103 19.4629 7.71875\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+            "link": "#",
+            "open_category_drawer": false
+          }
+        },
+        "navigation_item_Trp3Va": {
+          "type": "navigation_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<path d=\"M10 6.41177C8.33333 2.49974 2.5 2.9164 2.5 7.91643C2.5 12.9165 10 17.0833 10 17.0833C10 17.0833 17.5 12.9165 17.5 7.91643C17.5 2.9164 11.6667 2.49974 10 6.41177Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+            "link": "/",
+            "open_category_drawer": false
+          }
+        },
+        "navigation_item_9yp6GY": {
+          "type": "navigation_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<path d=\"M15.8334 17.5C15.8334 14.2783 13.2217 11.6667 10.0001 11.6667C6.77842 11.6667 4.16675 14.2783 4.16675 17.5M10.0001 9.16667C8.15913 9.16667 6.66675 7.67428 6.66675 5.83333C6.66675 3.99238 8.15913 2.5 10.0001 2.5C11.841 2.5 13.3334 3.99238 13.3334 5.83333C13.3334 7.67428 11.841 9.16667 10.0001 9.16667Z\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+            "link": "#",
+            "open_category_drawer": false
+          }
+        },
+        "category_image_UMRGUW": {
+          "type": "category_image",
+          "settings": {
+            "menu_title": "Shop by Cleaning"
+          }
+        },
+        "category_image_ECXyRG": {
+          "type": "category_image",
+          "settings": {
+            "menu_title": "Shop by Pest"
+          }
+        },
+        "category_image_9Fmg6T": {
+          "type": "category_image",
+          "settings": {
+            "menu_title": "Shop by Tools"
+          }
+        },
+        "category_image_NUhCyX": {
+          "type": "category_image",
+          "settings": {
+            "menu_title": "Shop by Hygiene"
+          }
+        }
+      },
+      "block_order": [
+        "navigation_item_hVzyGW",
+        "navigation_item_Ep6736",
+        "navigation_item_DM4HUq",
+        "navigation_item_Trp3Va",
+        "navigation_item_9yp6GY",
+        "category_image_UMRGUW",
+        "category_image_ECXyRG",
+        "category_image_9Fmg6T",
+        "category_image_NUhCyX"
+      ],
+      "name": "Mobile Bottom Navigation",
+      "settings": {
+        "category_drawer_heading": "Shop by Category",
+        "category_drawer_menu": "main-menu"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "text_rf4hen": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "subtext": "<p>At<strong>The Face Shop</strong>, we believe beauty begins with nature. Inspired by the natural world, we carefully source over 600 natural ingredients from 25 countries, selecting botanicals and plant extracts that nurture skin gently yet effectively.<br/><br/>Read more</p>"
+          }
+        },
+        "link_list_GqmhK8": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop by Category",
+            "menu": ""
+          }
+        },
+        "link_list_BPFjD7": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": ""
+          }
+        },
+        "link_list_Ab6a8t": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Get Help",
+            "menu": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_rf4hen",
+        "link_list_GqmhK8",
+        "link_list_BPFjD7",
+        "link_list_Ab6a8t"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "mobile_bottom_navigation_eCnBQV",
+    "footer"
+  ]
+}

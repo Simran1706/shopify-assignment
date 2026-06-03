@@ -1,0 +1,513 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<style>
+  .background-image-{{ section.id }}{
+    background: url('{{ section.settings.background_image_desktop | image_url }}') center / cover no-repeat;
+    max-width:1440px;
+    min-height:760px;
+    border-radius:20px;
+    margin-block: {{ section.settings.top_padding }}px {{ section.settings.bottom_padding }}px
+  }
+
+
+  /* Form css handling */
+  .form-context {
+    text-align:center;
+    place-self: end;
+    margin-right: 8rem;
+    background: #F6F9FAE5;
+    padding: 50px;
+    border-radius: 20px;
+    max-width: 842px;
+    width: 100%;
+  }
+
+  .form-context .logo{
+    border-bottom: 1px solid #C7C7C7;
+    margin-block-end: 30px;
+    padding-block-end: 30px;
+  }
+
+  .form-context-title__part{
+    margin-block-end:16px;
+  }
+
+  .form-context-title__part .title{
+    margin-block:0 16px;
+    font-weight: var(--font-custom-black);
+    font-size:var(--font-custom-size--xl);
+    line-height: normal;
+    letter-spacing: 0%;
+  }
+
+  .form-context .description{
+    font-weight: var(--font-custom-medium);
+    font-size: var(--font-custom-size--2xs);
+    letter-spacing: 0%;
+    line-height:1;
+
+    p{
+      margin-block:0;
+    }
+
+  }
+
+  .form-context .field:after, .form-context .field:before{
+    content: normal;
+  }
+
+  .contact .form-context .field{
+    margin-bottom: 1rem;
+  }
+
+  .form-context .field__input{
+    border-radius: 65px;
+    border: 1px solid #E3E3E3;
+  }
+
+  .form-context .text-area{
+    field-sizing: content;
+    border-radius: 25px;
+    min-height:129px;
+  }
+
+  .form-context .field__input:focus-visible{
+    box-shadow:none;
+  }
+
+  .form-context .field__input, .form-context .field__input::placeholder, .form-context .field__label{
+    font-family: Roboto;
+    font-weight: var(--font-custom-normal);
+    font-size: var(--font-custom-size--2xs);
+    letter-spacing: 0%;
+    color:#828282;
+  }
+
+  .form-context .field__label{
+    top: calc(1.3rem + var(--inputs-border-width));
+  }
+
+  .form-context .field__input{
+    color: #0f202e;
+    font-size: var(--font-custom-size--xs);
+    text-transform:capitalize;
+    margin:0;
+  }
+
+  .form-context .contact__button{
+    margin-top:43px;
+  }
+
+  .form-context .contact__button .button{
+    padding:20px 153px;
+    border-radius:140px;
+    text-transform:uppercase;
+    line-height:0.7;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .form-context .contact__button .button:before, .form-context .contact__button .button:after {
+    content: normal
+  }
+
+  .form-context .contact__button .button:hover{
+    scale:unset;
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 2px 0px #0F202E;
+  }
+
+
+   @media screen and (max-width:983px){
+    .section-{{ section.id }}-padding {
+      padding-bottom: 40px;
+    }
+
+    .form-context {
+      margin-right: unset;
+    }
+  }
+
+  @media screen and (max-width:769px){
+    .background-image-{{ section.id }}{
+      background: url('{{ section.settings.background_image_mobile | image_url }}') top center / cover no-repeat;
+      margin-block: {{ section.settings.top_padding_mb }}px {{ section.settings.bottom_padding_mb }}px;
+      border-radius: unset;
+      min-height:871px;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .form-context {
+      padding: 30px 16px;
+    }
+
+    .contact .form-context .field{
+      margin-bottom: 0.8rem;
+    }
+
+    .form-context .contact__button{
+      margin-top:20px;
+    }
+  }
+
+  @media screen and (max-width:425px){
+    .form-context .contact__button .button{
+      padding:20px;
+      width:100%;
+      line-height:0.7;
+    }
+  }
+</style>
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="contact page-width page-width--narrow section-{{ section.id }}-padding background-image-{{ section.id }}">
+    <div class="form-context">
+      <div class="logo">
+        {{
+          settings.logo
+          | image_url: width: 600
+          | image_tag:
+            class: 'header__heading-logo motion-reduce',
+            width: settings.logo_width,
+            alt: 'logo_alt',
+            preload: true
+        }}
+      </div>
+      <div class="form-context-title__part {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if section.settings.heading != blank -%}
+          <h2
+            class="
+              title
+              {% comment %} title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }} {% endcomment %}
+            "
+          >
+            {{ section.settings.heading }}
+          </h2>
+        {%- else -%}
+          <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="description">
+            <p>{{ section.settings.description }}</p>
+          </div>
+        {%- else -%}
+          <div class="visually-hidden">
+            <p>{{ 'templates.contact.form.description' | t }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- liquid
+        assign contact_form_class = 'isolate'
+        if settings.animations_reveal_on_scroll
+          assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
+        endif
+      -%}
+      {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+        {%- if form.posted_successfully? -%}
+          <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+            {{- 'icon-success.svg' | inline_asset_content -}}
+            {{ 'templates.contact.form.post_success' | t }}
+          </h2>
+        {%- elsif form.errors -%}
+          <div class="form__message">
+            <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+              {{- 'icon-error.svg' | inline_asset_content -}}
+              {{ 'templates.contact.form.error_heading' | t }}
+            </h2>
+          </div>
+          <ul class="form-status-list caption-large" role="list">
+            <li>
+              <a href="#ContactForm-email" class="link">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </a>
+            </li>
+          </ul>
+        {%- endif -%}
+        <div class="contact__fields">
+          <div class="field">
+            <input
+              class="field__input"
+              autocomplete="given-name"
+              type="text"
+              id="ContactForm-firstname"
+              name="contact[{{ 'templates.contact.form.first_name' | t }}]"
+              value="{% if form.name %}{{ form.first_name }}{% elsif customer %}{{ customer.first_name }}{% endif %}"
+              placeholder="{{ 'templates.contact.form.first_name' | t }}"
+              pattern="^[a-zA-Z]+$"
+              required
+            >
+            <label class="field__label" for="ContactForm-firstname">
+              {{- 'templates.contact.form.first_name' | t -}}
+            </label>
+          </div>
+          <div class="field">
+            <input
+              class="field__input"
+              autocomplete="family-name"
+              type="text"
+              id="ContactForm-lastname"
+              name="contact[{{ 'templates.contact.form.last_name' | t }}]"
+              value="{% if form.name %}{{ form.last_name }}{% elsif customer %}{{ customer.last_name }}{% endif %}"
+              placeholder="{{ 'templates.contact.form.last_name' | t }}"
+              pattern="^[a-zA-Z]+$"
+              required
+            >
+            <label class="field__label" for="ContactForm-lastname">{{ 'templates.contact.form.last_name' | t }}</label>
+          </div>
+          <div class="field field--with-error">
+            <input
+              autocomplete="email"
+              type="email"
+              id="ContactForm-email"
+              class="field__input"
+              name="contact[email]"
+              spellcheck="false"
+              autocapitalize="off"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              aria-required="true"
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+                aria-describedby="ContactForm-email-error"
+              {% endif %}
+              placeholder="{{ 'templates.contact.form.email' | t }}"
+              required
+            >
+            <label class="field__label" for="ContactForm-email">
+              {{- 'templates.contact.form.email' | t }}
+              {% comment %} <span aria-hidden="true">*</span> {% endcomment %}
+            </label>
+            {%- if form.errors contains 'email' -%}
+              <small class="contact__field-error" id="ContactForm-email-error">
+                <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+                <span class="form__message">
+                  <span class="svg-wrapper">
+                    {{- 'icon-error.svg' | inline_asset_content -}}
+                  </span>
+                  {{- form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email -}}
+                </span>
+              </small>
+            {%- endif -%}
+          </div>
+          <div class="field">
+            <input
+              type="tel"
+              id="ContactForm-phone"
+              class="field__input"
+              autocomplete="tel"
+              name="contact[{{ 'templates.contact.form.phone' | t }}]"
+              pattern="[0-9\-]*"
+              value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+              placeholder="{{ 'templates.contact.form.phone' | t }}"
+              required
+            >
+            <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+          </div>
+        </div>
+        <div class="field">
+          <textarea
+            rows="10"
+            id="ContactForm-body"
+            class="text-area field__input"
+            name="contact[{{ 'templates.contact.form.comment' | t }}]"
+            placeholder="{{ 'templates.contact.form.comment' | t }}"
+          >
+          {{- form.body -}}
+        </textarea>
+          <label class="form__label field__label" for="ContactForm-body">
+            {{- 'templates.contact.form.comment' | t -}}
+          </label>
+        </div>
+        <div class="contact__button">
+          <button type="submit" class="button">
+            {{ 'templates.contact.form.send' | t }}
+          </button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  const first_name = document.querySelector('input[id="ContactForm-firstname"]');
+  const last_name = document.querySelector('input[id="ContactForm-lastname"]');
+  const phone_number = document.querySelector('input[id="ContactForm-phone"]');
+
+  const name = [first_name, last_name];
+
+  name.forEach((vid_ip) => {
+    vid_ip.addEventListener('input', () => {
+      vid_ip.value = vid_ip.value.replace(/[^a-zA-Z ]/g, '');
+    });
+  });
+
+  phone_number.addEventListener('input', () => {
+    phone_number.value = phone_number.value.replace(/[^0-9]/g, '');
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "label": "Top Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding_mb",
+      "label": "Top Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding_mb",
+      "label": "Bottom Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_desktop",
+      "label": "Backgroung Image Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Backgroung Image Mobile"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "t:sections.contact-form.settings.title.default",
+      "label": "t:sections.contact-form.settings.title.label"
+    },
+    /*
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    */
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "header",
+      "content": "Form Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name"
+    }
+  ]
+}
+{% endschema %}

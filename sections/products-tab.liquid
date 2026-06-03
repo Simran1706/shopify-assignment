@@ -1,0 +1,242 @@
+<style>
+.product-tabs-wrapper{
+  border:1px solid #E5E5E5;
+  border-radius:10px;
+  overflow:hidden;
+  background:#F6F9FA;
+}
+
+.product-tabs-nav{
+  display:flex;
+  align-items:center;
+  gap:50px;
+  padding:0 40px;
+  border-bottom:1px solid #E5E5E5;
+}
+
+.product-tab-btn{
+    position: relative;
+    background: none;
+    border: none;
+    padding: 40px 0px 24px 0;
+    font-size: var( --font-custom-size--2xl);
+    font-weight: var(--font-custom-bold);
+    color: #AAAAAA;
+    cursor: pointer;
+    transition: .3s ease;
+    line-height: 0;
+    font-family: 'Figtree';
+}
+
+.product-tab-btn.active{
+  color:#0F202E;
+  border-bottom: 3px solid #0F202E ;
+}
+
+
+.product-tab-content{
+  display:none;
+  padding: 33px 40px 40px 40px;
+}
+.metafield-rich_text_field ul {
+    margin: 0;
+    padding-left:20px;
+    line-height: 26px;
+}
+.product-tab-content.active{
+  display:block;
+}
+
+.product-tab-content p{
+  margin: 0;
+  line-height: 26px;
+  color: #0F202E;
+}
+
+.product-meta-tags{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.specification-table{
+  border: 1px solid #BCD6DF;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.spec-row{
+  display:grid;
+  grid-template-columns:220px 1fr;
+}
+
+.spec-row:nth-child(even){
+  background:#EDF3F5;
+}
+
+.spec-title,
+.spec-value{
+  padding:0px 16px;
+  line-height:40px;
+}
+
+.spec-title{
+  font-weight: var( --font-custom-medium);
+}
+
+.spec-value{
+  color:#10202D;
+}
+.metafield-rich_text_field li{
+  letter-spacing :0;
+}
+@media screen and (max-width:749px){
+
+  .product-tabs-nav{
+    gap:15px;
+    overflow:auto;
+    padding: 0 16px;
+  }
+  .product-tab-content p{
+   font-size: var(--font-custom-size--sm);
+  }
+  .specifications {
+      padding: 0;
+  }
+  .product-tab-btn{
+    font-size:var(--font-custom-size--md);
+    line-height:20px;
+    padding: 30px 0px 26px 0;
+  }
+
+  .product-tab-content{
+    padding:32px 16px;
+  }
+  .metafield-rich_text_field ul{
+   padding-left :14px;
+  }
+  .meta-tag{
+    font-size:var(--font-custom-size--sm);
+  }
+  
+  .spec-row{
+    grid-template-columns: 101px 1fr;
+  }
+  .spec-title, .spec-value {
+    padding: 14px 16px;
+    line-height: 18px;
+}
+.product-tabs-nav::-webkit-scrollbar {
+    scrollbar-width: none;
+}
+}
+</style>
+<div class="page-width specifications">
+    <div class="product-tabs-wrapper ">
+
+    <!-- TAB BUTTONS -->
+    <div class="product-tabs-nav">
+
+        <button class="product-tab-btn active" data-tab="description">
+        Description
+        </button>
+
+        <button class="product-tab-btn" data-tab="features">
+        Key Features
+        </button>
+
+        <button class="product-tab-btn" data-tab="specifications">
+        Specifications
+        </button>
+
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="product-tab-content active" id="description">
+
+        {{ product.description }}
+
+    </div>
+
+    <!-- FEATURES -->
+    <div class="product-tab-content" id="features">
+
+        {% if product.metafields.custom.key_features != blank %}
+
+        <div class="product-meta-tags">
+
+            {% assign features = product.metafields.custom.key_features | metafield_tag  %}
+
+            {% for item in features %}
+            {% if item != blank %}
+                <div class="meta-tag">
+                {{ item }}
+                </div>
+            {% endif %}
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- SPECIFICATIONS -->
+    <div class="product-tab-content" id="specifications">
+      {% if product.metafields.custom.specifications != blank %}
+        <div class="specification-table">
+          {% assign specs = product.metafields.custom.specifications.value | split: '||' %}
+          {% for item in specs %}
+            {% assign parts = item | split: ':' %}
+            {% if parts.size > 1 %}
+              <div class="spec-row">
+                <div class="spec-title">
+                  {{ parts[0] | strip }}:
+                </div>
+                <div class="spec-value">
+                  {{ parts[1] | strip }}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+    </div>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const buttons = document.querySelectorAll(".product-tab-btn");
+  const contents = document.querySelectorAll(".product-tab-content");
+
+  buttons.forEach((button) => {
+
+    button.addEventListener("click", function(){
+
+      const tab = this.dataset.tab;
+
+      buttons.forEach(btn => btn.classList.remove("active"));
+      contents.forEach(content => content.classList.remove("active"));
+
+      this.classList.add("active");
+
+      document.getElementById(tab).classList.add("active");
+
+    });
+
+  });
+
+});
+</script>
+{% schema %}
+{
+  "name": "Product Tabs",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Tabs"
+    }
+  ]
+}
+{% endschema %}

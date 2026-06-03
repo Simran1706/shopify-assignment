@@ -1,0 +1,296 @@
+<div class="page-width">
+  {%- if section.blocks.size > 0 -%}
+    <div class="contact-contain">
+      {%- for block in section.blocks -%}
+        <div class="contact-info" {{ block.shopify_attributes }}>
+          <div class="contact-icon">
+            {%- if block.settings.icon_link != blank -%}
+              <a href="{{ block.settings.icon_link }}">
+            {%- endif -%}
+            {%- case block.settings.icon -%}
+              {%- when 'address' -%}
+                {{ 'Map_Pin.svg' | inline_asset_content }}
+              {%- when 'contact' -%}
+                {{ 'Phone.svg' | inline_asset_content }}
+              {%- when 'follow-us' -%}
+                {{ 'Follow-us.svg' | inline_asset_content }}
+            {%- endcase -%}
+            {%- if block.settings.icon_link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+          <div>
+            {%- if block.settings.title != blank -%}
+              <h3 class="title">
+                {{ block.settings.title }}
+              </h3>
+              {%- if block.settings.description != blank -%}
+                <div class="description">
+                  <p>{{ block.settings.description }}</p>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.social_media -%}
+                <div class="media-icon">
+                  {%- if block.settings.facebook_media and block.settings.facebook_link != blank -%}
+                    <a href="{{ block.settings.facebook_link }}">
+                      {{ 'facebook-icon.svg' | inline_asset_content }}
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.instagram_media and block.settings.instagram_link != blank -%}
+                    <a href="{{ block.settings.instagram_link }}">
+                      {{ 'instagram-icon.svg' | inline_asset_content }}
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.twitter_media and block.settings.twitter_link != blank -%}
+                    <a href="{{ block.settings.twitter_link }}">
+                      {{ 'twitter-icon.svg' | inline_asset_content }}
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.youtube_media and block.settings.youtube_link != blank -%}
+                    <a href="{{ block.settings.youtube_link }}">
+                      {{ 'youtube-icon.svg' | inline_asset_content }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+    .contact-contain{
+      display: grid;
+      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(min(346px,100%), 1fr));
+      padding-block: {{ section.settings.top_padding }}px {{ section.settings.bottom_padding }}px
+    }
+
+   .contact-info{
+     background: #FBFBFB;
+     border: 1px solid #D2DDE0;
+     align-items:start;
+     border-radius: 20px;
+     color:#0F202E;
+     padding: 24px;
+     display:flex;
+     gap:18px;
+   }
+
+   .contact-info .title{
+     font-weight: var(--font-custom-bold);
+     font-size: var(--font-custom-size--xl);
+     line-height: 1.4;
+     letter-spacing: 0%;
+     margin-block: 0 24px;
+   }
+
+   .contact-info .description{
+     font-family: Roboto;
+     font-weight: var(--font-custom-normal);
+     font-size: var(--font-custom-size--sm);
+     line-height: 1.6;
+     letter-spacing: 0%;
+
+      a {
+      text-decoration:none;
+    }
+
+   }
+
+   .contact-info .description p {
+     margin: 0;
+   }
+
+   .media-icon{
+     display: flex;
+     gap:11px;
+  }
+
+  .media-icon svg{
+    width: 31px;
+    height: 31px;
+  }
+
+
+  @media screen and (max-width:769px){
+    .contact-contain{
+      gap: 20px;
+      padding-block: {{ section.settings.top_padding_mb }}px {{ section.settings.bottom_padding_mb }}px
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Contact Info",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "label": "Top Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "label": "Bottom Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_padding_mb",
+      "label": "Top Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding_mb",
+      "label": "Bottom Padding",
+      "max": 100,
+      "min": 0,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contact_block",
+      "name": "contact block",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "address",
+              "label": "Address Icon"
+            },
+            {
+              "value": "contact",
+              "label": "Contact Icon"
+            },
+            {
+              "value": "follow-us",
+              "label": "Follow Icon"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "label": "Icon",
+          "default": "none"
+        },
+        {
+          "type": "url",
+          "id": "icon_link",
+          "label": "Icon Link"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "media icon"
+        },
+        {
+          "type": "checkbox",
+          "id": "social_media",
+          "label": "Social Media",
+          "default":false
+        },
+        {
+          "type": "checkbox",
+          "id": "facebook_media",
+          "label": "Facebook",
+          "default": false,
+          "visible_if": "{{ block.settings.social_media }}"
+        },
+        {
+          "type": "url",
+          "id": "facebook_link",
+          "label": "Facebook Link",
+          "visible_if": "{{ block.settings.facebook_media }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "twitter_media",
+          "label": "Twitter",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "twitter_link",
+          "label": "Twitter Link",
+          "visible_if": "{{ block.settings.twitter_media }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "instagram_media",
+          "label": "Intagram",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "instagram_link",
+          "label": "Instagram Link",
+          "visible_if": "{{ block.settings.instagram_media  }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "youtube_media",
+          "label": "Facebook",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "youtube_link",
+          "label": "Youtube Link",
+          "visible_if": "{{ block.settings.youtube_media }}"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Info"
+    }
+  ]
+}
+{% endschema %}

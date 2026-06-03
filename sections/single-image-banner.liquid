@@ -1,0 +1,149 @@
+{% assign desktop_image_id = 'heroBackgroundImageDesktop-' | append: section.id %}
+{% assign mobile_image_id = 'heroBackgroundImageMobile-' | append: section.id %}
+
+<section class="video-hero-section" style="position: relative; overflow: hidden; padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;">
+  
+  <!-- Desktop image -->
+  {% if section.settings.desktop_image != blank %}
+    <div class="desktop-only">
+      <img
+        src="{{ section.settings.desktop_image | img_url: 'master' }}"
+        alt="{{ section.settings.desktop_image.alt | default: 'Hero background' }}"
+        class="video-hero-bg"
+        id="{{ desktop_image_id }}"
+        loading="lazy" width="" height=""
+      >
+    </div>
+  {% endif %}
+
+  <!-- Mobile image -->
+  {% if section.settings.mobile_image != blank %}
+    <div class="mobile-only">
+      <img
+        src="{{ section.settings.mobile_image | img_url: 'master' }}"
+        alt="{{ section.settings.mobile_image.alt | default: 'Hero background' }}"
+        class="video-hero-bg"
+        id="{{ mobile_image_id }}"
+        loading="lazy" width="" height=""
+      >
+    </div>
+  {% endif %}
+  
+</section>
+
+<style>
+  @media screen and (max-width: 749px) {
+    .video-hero-section {
+      padding-top: {{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+    }
+  }
+  
+  .video-hero-section {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .video-hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  
+  /* Add a wrapper to maintain aspect ratio if needed */
+  .video-hero-section {
+    min-height: 300px;
+  }
+  
+  /* Responsive image visibility */
+  .desktop-only {
+    display: block;
+  }
+  
+  .mobile-only {
+    display: none;
+  }
+
+  @media screen and (max-width: 1100px) {
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: block;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Single Image Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Single Image Banner"
+    }
+  ]
+}
+{% endschema %}
